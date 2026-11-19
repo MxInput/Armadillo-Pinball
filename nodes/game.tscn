@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dqymllkegnbum" path="res://icon.svg" id="1_hneav"]
 [ext_resource type="Script" uid="uid://djosy3mb4j5u8" path="res://nodes/flipper_handler.gd" id="2_cpdmu"]
+[ext_resource type="Script" uid="uid://epqkq3p8y4qr" path="res://flipper.gd" id="2_g5j3c"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cpdmu"]
 size = Vector2(126, 30)
@@ -13,7 +14,10 @@ radius = 30.016663
 
 [node name="L_Flipper" type="Node2D" parent="." unique_id=1931680380]
 
-[node name="Area" type="Area2D" parent="L_Flipper" unique_id=93802296]
+[node name="Area" type="StaticBody2D" parent="L_Flipper" unique_id=1340627043]
+rotation = -0.010714091
+script = ExtResource("2_g5j3c")
+metadata/_custom_type_script = "uid://epqkq3p8y4qr"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="L_Flipper/Area" unique_id=1794809136]
 position = Vector2(62, 2)
@@ -24,25 +28,31 @@ position = Vector2(62, 1)
 scale = Vector2(1, 0.28125)
 texture = ExtResource("1_hneav")
 
-[node name="Edge" type="Node2D" parent="L_Flipper/Area" unique_id=577759874]
-position = Vector2(124, 0)
-
 [node name="R_Flipper" type="Node2D" parent="." unique_id=2125877856]
 position = Vector2(200, 0)
 
-[node name="Sprite2D" type="Sprite2D" parent="R_Flipper" unique_id=1864716554]
-position = Vector2(62, 1)
+[node name="Area" type="StaticBody2D" parent="R_Flipper" unique_id=666259960]
+position = Vector2(103, 0)
+rotation = -0.010714091
+script = ExtResource("2_g5j3c")
+metadata/_custom_type_script = "uid://epqkq3p8y4qr"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="R_Flipper/Area" unique_id=1688095296]
+position = Vector2(-62.8108, 0.6627145)
+shape = SubResource("RectangleShape2D_cpdmu")
+
+[node name="Sprite2D" type="Sprite2D" parent="R_Flipper/Area" unique_id=1645618152]
+position = Vector2(-62.810806, -0.33728552)
 scale = Vector2(1, 0.28125)
 texture = ExtResource("1_hneav")
-offset = Vector2(-62, 0)
 
-[node name="FlipperHandler" type="Node" parent="." unique_id=1439584753 node_paths=PackedStringArray("l_flipper", "l_flipper_body", "l_flipper_sprite", "l_flipper_edge", "r_flipper")]
+[node name="FlipperHandler" type="Node" parent="." unique_id=1439584753 node_paths=PackedStringArray("l_flipper", "l_flipper_body", "l_flipper_sprite", "r_flipper", "r_flipper_body")]
 script = ExtResource("2_cpdmu")
 l_flipper = NodePath("../L_Flipper")
 l_flipper_body = NodePath("../L_Flipper/Area")
 l_flipper_sprite = NodePath("../L_Flipper/Area/Sprite2D")
-l_flipper_edge = NodePath("../L_Flipper/Area/Edge")
 r_flipper = NodePath("../R_Flipper")
+r_flipper_body = NodePath("../R_Flipper/Area")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=185367823]
 

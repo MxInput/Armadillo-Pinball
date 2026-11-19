@@ -1,41 +1,59 @@
 extends Node
 
 @export var l_flipper : Node2D
-@export var l_flipper_body : Area2D
+@export var l_flipper_body : Flipper
 @export var l_flipper_sprite : Sprite2D
-@export var l_flipper_edge : Node2D
 
 @export var r_flipper : Node2D
+@export var r_flipper_body : Flipper
 
 var gravity := 10.0
 
-var amt = 0.0
-var inc = 0.2
-
-var l_released := true
-
-func _physics_process(delta: float) -> void:
-	if l_released:
+func _process(delta: float) -> void:
+	if l_flipper_body.is_released():
 		if (l_flipper_body.rotation_degrees < 30.0):
-			l_flipper_body.rotation_degrees += amt
-			amt += inc
+			l_flipper_body.rotation_degrees += l_flipper_body.get_amount()
+			l_flipper_body.add_inc()
 				
 		if (l_flipper_body.rotation_degrees > 30.0):
 			l_flipper_body.rotation_degrees = 30.0
 			
-			amt = 0.0
+			l_flipper_body.clear_amount()
+			
+	if r_flipper_body.is_released():
+		if (r_flipper_body.rotation_degrees > -30.0):
+			r_flipper_body.rotation_degrees -= r_flipper_body.get_amount()
+			r_flipper_body.add_inc()
+				
+		if (r_flipper_body.rotation_degrees < -30.0):
+			r_flipper_body.rotation_degrees = -30.0
+			
+			r_flipper_body.clear_amount()
 				
 func _input(event: InputEvent) -> void:
 	if (event.is_action("l_flip")):
-		l_released = false
+		l_flipper_body.hold()
 		if (l_flipper_body.rotation_degrees > -52):
-			if (amt < 0.6):
-				amt = 0.6
+			if (l_flipper_body.get_amount() < 0.6):
+				l_flipper_body.set_amount(1.0)
 			
-			l_flipper_body.rotation_degrees -= amt
-			amt += inc
+			l_flipper_body.rotation_degrees -= l_flipper_body.get_amount()
+			l_flipper_body.add_inc()
 			
 	if (event.is_action_released("l_flip")):
-		amt = 0.0
-		l_released = true
+		l_flipper_body.clear_amount()
+		l_flipper_body.release()
+		
+	if (event.is_action("r_flip")):
+		r_flipper_body.hold()
+		if (r_flipper_body.rotation_degrees < 52):
+			if (r_flipper_body.get_amount() < 0.6):
+				r_flipper_body.set_amount(1.0)
+			
+			r_flipper_body.rotation_degrees += r_flipper_body.get_amount()
+			r_flipper_body.add_inc()
+			
+	if (event.is_action_released("r_flip")):
+		r_flipper_body.clear_amount()
+		r_flipper_body.release()
 			
