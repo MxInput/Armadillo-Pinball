@@ -4,25 +4,27 @@
 [ext_resource type="Script" uid="uid://djosy3mb4j5u8" path="res://nodes/flipper_handler.gd" id="2_cpdmu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cpdmu"]
-size = Vector2(125, 35)
+size = Vector2(126, 30)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g5j3c"]
+radius = 30.016663
 
 [node name="Game" type="Node" unique_id=1831980677]
 
 [node name="L_Flipper" type="Node2D" parent="." unique_id=1931680380]
 
-[node name="RigidBody2D" type="RigidBody2D" parent="L_Flipper" unique_id=770458806]
-gravity_scale = 0.0
+[node name="Area" type="Area2D" parent="L_Flipper" unique_id=93802296]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="L_Flipper/RigidBody2D" unique_id=1794809136]
-position = Vector2(62.5, 1.5)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="L_Flipper/Area" unique_id=1794809136]
+position = Vector2(62, 2)
 shape = SubResource("RectangleShape2D_cpdmu")
 
-[node name="Sprite2D" type="Sprite2D" parent="L_Flipper/RigidBody2D" unique_id=587782163]
+[node name="Sprite2D" type="Sprite2D" parent="L_Flipper/Area" unique_id=587782163]
 position = Vector2(62, 1)
 scale = Vector2(1, 0.28125)
 texture = ExtResource("1_hneav")
 
-[node name="Edge" type="Node2D" parent="L_Flipper/RigidBody2D" unique_id=577759874]
+[node name="Edge" type="Node2D" parent="L_Flipper/Area" unique_id=577759874]
 position = Vector2(124, 0)
 
 [node name="R_Flipper" type="Node2D" parent="." unique_id=2125877856]
@@ -37,9 +39,22 @@ offset = Vector2(-62, 0)
 [node name="FlipperHandler" type="Node" parent="." unique_id=1439584753 node_paths=PackedStringArray("l_flipper", "l_flipper_body", "l_flipper_sprite", "l_flipper_edge", "r_flipper")]
 script = ExtResource("2_cpdmu")
 l_flipper = NodePath("../L_Flipper")
-l_flipper_body = NodePath("../L_Flipper/RigidBody2D")
-l_flipper_sprite = NodePath("../L_Flipper/RigidBody2D/Sprite2D")
-l_flipper_edge = NodePath("../L_Flipper/RigidBody2D/Edge")
+l_flipper_body = NodePath("../L_Flipper/Area")
+l_flipper_sprite = NodePath("../L_Flipper/Area/Sprite2D")
+l_flipper_edge = NodePath("../L_Flipper/Area/Edge")
 r_flipper = NodePath("../R_Flipper")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=185367823]
+
+[node name="Ball" type="Node2D" parent="." unique_id=1573462022]
+position = Vector2(142, -72)
+
+[node name="RigidBody2D" type="RigidBody2D" parent="Ball" unique_id=1707624077]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ball/RigidBody2D" unique_id=1599005210]
+shape = SubResource("CircleShape2D_g5j3c")
+
+[node name="Sprite2D" type="Sprite2D" parent="Ball/RigidBody2D" unique_id=1709426554]
+position = Vector2(1.0000019, -0.9999981)
+scale = Vector2(0.5390625, 0.578125)
+texture = ExtResource("1_hneav")
