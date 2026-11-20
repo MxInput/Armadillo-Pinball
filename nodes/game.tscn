@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://djosy3mb4j5u8" path="res://nodes/flipper_handler.gd" id="2_cpdmu"]
 [ext_resource type="Script" uid="uid://epqkq3p8y4qr" path="res://flipper.gd" id="2_g5j3c"]
 [ext_resource type="Script" uid="uid://b16ybjustx5kl" path="res://nodes/ball_handler.gd" id="3_6hfer"]
+[ext_resource type="Script" uid="uid://dociiwonuyax1" path="res://nodes/camera_2d.gd" id="5_flw6b"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cpdmu"]
 size = Vector2(126, 30)
@@ -53,7 +54,7 @@ texture = ExtResource("1_hneav")
 position = Vector2(160, 0)
 
 [node name="Area" type="StaticBody2D" parent="R_Flipper" unique_id=666259960]
-position = Vector2(199, 0)
+position = Vector2(118.999985, 0)
 rotation = -0.010714091
 script = ExtResource("2_g5j3c")
 metadata/_custom_type_script = "uid://epqkq3p8y4qr"
@@ -79,10 +80,13 @@ l_flipper_sprite = NodePath("../L_Flipper/Area/Sprite2D")
 r_flipper = NodePath("../R_Flipper")
 r_flipper_body = NodePath("../R_Flipper/Area")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=185367823]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=185367823 node_paths=PackedStringArray("ball")]
+position = Vector2(174, -90)
+script = ExtResource("5_flw6b")
+ball = NodePath("../Ball/RigidBody2D")
 
 [node name="Ball" type="Node2D" parent="." unique_id=1573462022]
-position = Vector2(508, -180)
+position = Vector2(428, -180)
 
 [node name="RigidBody2D" type="RigidBody2D" parent="Ball" unique_id=1707624077]
 position = Vector2(1, -59)
@@ -115,7 +119,7 @@ scale = Vector2(0.6796875, 3.5625)
 texture = ExtResource("1_hneav")
 
 [node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=524005480]
-position = Vector2(444, 10)
+position = Vector2(364, 10)
 collision_layer = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=200494397]
@@ -184,7 +188,7 @@ scale = Vector2(0.6796875, 3.5625)
 texture = ExtResource("1_hneav")
 
 [node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=199873569]
-position = Vector2(628, 10)
+position = Vector2(548, 10)
 collision_layer = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=106825471]
@@ -197,7 +201,7 @@ scale = Vector2(0.6796875, 3.5625)
 texture = ExtResource("1_hneav")
 
 [node name="StaticBody2D4" type="StaticBody2D" parent="." unique_id=1872673922]
-position = Vector2(512, -116)
+position = Vector2(432, -116)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4" unique_id=1481508911]
 shape = SubResource("RectangleShape2D_flw6b")
@@ -207,7 +211,7 @@ scale = Vector2(0.6796875, 0.14062499)
 texture = ExtResource("1_hneav")
 
 [node name="Pusher" type="RigidBody2D" parent="." unique_id=1318036384]
-position = Vector2(513, -185)
+position = Vector2(433, -185)
 collision_mask = 4
 lock_rotation = true
 freeze = true
