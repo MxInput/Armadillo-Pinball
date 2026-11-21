@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://1hobgn30imj"]
+
+[ext_resource type="Texture2D" uid="uid://dqymllkegnbum" path="res://icon.svg" id="1_kqrp3"]
+[ext_resource type="Script" uid="uid://bllrtiksmcieh" path="res://scripts/ball_limiter.gd" id="1_op5rl"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_g5j3c"]
+friction = 0.0
+bounce = 0.9
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g5j3c"]
+radius = 26.019224
+
+[node name="Ball" type="Node2D" unique_id=1348041227]
+
+[node name="Ball" type="RigidBody2D" parent="." unique_id=2146722328]
+position = Vector2(1, -59)
+collision_mask = 7
+mass = 0.2
+physics_material_override = SubResource("PhysicsMaterial_g5j3c")
+gravity_scale = 3.0
+continuous_cd = 1
+max_contacts_reported = 20
+linear_damp_mode = 1
+angular_damp_mode = 1
+constant_force = Vector2(0, 20)
+script = ExtResource("1_op5rl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ball" unique_id=32068768]
+shape = SubResource("CircleShape2D_g5j3c")
+
+[node name="Sprite2D" type="Sprite2D" parent="Ball" unique_id=1769448458]
+position = Vector2(1.0000076, -1.999999)
+scale = Vector2(0.38671878, 0.3984375)
+texture = ExtResource("1_kqrp3")

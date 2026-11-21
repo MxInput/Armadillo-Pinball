@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://7iruiedahdk2"]
+
+[ext_resource type="Texture2D" uid="uid://dqymllkegnbum" path="res://icon.svg" id="1_h5dkc"]
+[ext_resource type="Script" uid="uid://d2if8582d7np7" path="res://scripts/bumper_handler.gd" id="1_jw3pp"]
+[ext_resource type="PackedScene" uid="uid://cgjkwnhhqyher" path="res://nodes/points.tscn" id="2_jfcfo"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_iae2t"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fjk5n"]
+size = Vector2(98.0562, 109.60652)
+
+[node name="Bumper" type="Node2D" unique_id=1881597779]
+script = ExtResource("1_jw3pp")
+points_template = ExtResource("2_jfcfo")
+
+[node name="Bumper_Body" type="RigidBody2D" parent="." unique_id=1603189122]
+rotation = -2.0713878
+collision_layer = 2
+physics_material_override = SubResource("PhysicsMaterial_iae2t")
+lock_rotation = true
+freeze = true
+freeze_mode = 1
+contact_monitor = true
+max_contacts_reported = 20
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bumper_Body" unique_id=1825745427]
+shape = SubResource("RectangleShape2D_fjk5n")
+
+[node name="Sprite2D" type="Sprite2D" parent="Bumper_Body" unique_id=1778159851]
+scale = Vector2(0.6796875, 0.7630884)
+texture = ExtResource("1_h5dkc")
+
+[connection signal="body_entered" from="Bumper_Body" to="." method="_on_bumper_body_body_entered"]

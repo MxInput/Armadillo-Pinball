@@ -1,7 +1,7 @@
-class_name Flipper extends StaticBody2D
+class_name Flipper extends RigidBody2D
 
 var amount := 0.0
-var inc := 2.0
+var inc := 1.0
 var released := true
 
 func add_inc():
