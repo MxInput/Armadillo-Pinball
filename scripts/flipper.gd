@@ -24,3 +24,7 @@ func hold():
 	
 func is_released():
 	return released
+
+func _on_body_entered(body: Node) -> void:
+	if (body.name == "Ball"):
+		body.apply_impulse(Vector2(linear_velocity.x * 10, linear_velocity.y * 10))

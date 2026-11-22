@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dd17mk88wt7ao" path="res://scripts/points.gd" id="1_dbwlm"]
 
 [node name="Points" type="RichTextLabel" unique_id=1865685000]
+top_level = true
 offset_right = 104.0
 offset_bottom = 71.0
 theme_override_colors/default_color = Color(0.97516435, 0, 0.5738421, 1)

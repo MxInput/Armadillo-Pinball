@@ -11,9 +11,10 @@ bounce = 1.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fjk5n"]
 size = Vector2(98.0562, 109.60652)
 
-[node name="Bumper" type="Node2D" unique_id=1881597779]
+[node name="Bumper" type="Node2D" unique_id=1881597779 node_paths=PackedStringArray("enter_timer")]
 script = ExtResource("1_jw3pp")
 points_template = ExtResource("2_jfcfo")
+enter_timer = NodePath("Bumper_Body/Timer")
 
 [node name="Bumper_Body" type="RigidBody2D" parent="." unique_id=1603189122]
 rotation = -2.0713878
@@ -32,4 +33,9 @@ shape = SubResource("RectangleShape2D_fjk5n")
 scale = Vector2(0.6796875, 0.7630884)
 texture = ExtResource("1_h5dkc")
 
+[node name="Timer" type="Timer" parent="Bumper_Body" unique_id=604023870]
+wait_time = 0.7
+one_shot = true
+
 [connection signal="body_entered" from="Bumper_Body" to="." method="_on_bumper_body_body_entered"]
+[connection signal="timeout" from="Bumper_Body/Timer" to="." method="_on_timer_timeout"]

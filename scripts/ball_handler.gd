@@ -13,6 +13,11 @@ var lives := 3
 
 @export var camera : Camera2D
 
+@export var blocker : StaticBody2D
+
+@export var top_blocker : StaticBody2D
+@export var top_detector : Area2D
+
 var max_dist := 300.0
 
 var current_y
@@ -36,6 +41,8 @@ func _ready() -> void:
 	max_y = current_y + max_dist
 	
 	ball_teller.text = "Balls Left: " + str(lives)
+	
+	top_blocker.find_child("CollisionShape2D").set_deferred("disabled",true)
 
 func _process(_delta: float) -> void:
 	if (amt_to_reset >= 100):
@@ -65,6 +72,11 @@ func _process(_delta: float) -> void:
 				camera.game_on = false
 			
 func lost_ball() -> void:
+	blocker.visible = false
+	
+	top_blocker.visible = false
+	top_blocker.find_child("CollisionShape2D").set_deferred("disabled",true)
+	
 	lives -= 1
 	has_pushed = false
 	
@@ -98,13 +110,14 @@ func _physics_process(_delta: float) -> void:
 	if (can_push && ball.get_child(0).linear_velocity.y >= 0):
 		has_pushed = true
 		ball.get_child(0).apply_impulse(Vector2(-50, 0))
-		
+		blocker.visible = true	
 
 func _on_upper_area_body_entered(body: Node2D) -> void:
 	if (body.name == "Ball" && !has_pushed):
 		has_pushed = true
 		
 		body.apply_impulse(Vector2(0, -500))
+		blocker.visible = true	
 
 func _on_lower_area_body_entered(body: Node2D) -> void:
 	if (body.name == "Ball" && !has_pushed && !left_already):
@@ -118,4 +131,8 @@ func _on_pusher_body_entered(body: Node) -> void:
 	if (body.name == "Ball"):
 		left_already = false
 		has_pushed = false
-		
+
+func _on_top_detector_body_exited(body: Node2D) -> void:
+	if (body.name == "Ball"):
+		top_blocker.visible = true
+		top_blocker.find_child("CollisionShape2D").set_deferred("disabled",false)

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dcnnducym6sp3"]
 
 [ext_resource type="Texture2D" uid="uid://dqymllkegnbum" path="res://icon.svg" id="1_fkq5e"]
-[ext_resource type="Script" uid="uid://l7226ck3q2vn" path="res://nodes/telephone_handler.gd" id="1_yvj8q"]
+[ext_resource type="Script" uid="uid://l7226ck3q2vn" path="res://scripts/telephone_handler.gd" id="1_yvj8q"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yvj8q"]
 size = Vector2(123, 121)
