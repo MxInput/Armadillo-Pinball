@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://cgjkwnhhqyher" path="res://nodes/points.tscn" id="9_b11oy"]
 [ext_resource type="Script" uid="uid://bgepo15j2m0pu" path="res://scripts/game_controller.gd" id="10_ff8ca"]
 [ext_resource type="PackedScene" uid="uid://dcnnducym6sp3" path="res://nodes/telephone.tscn" id="10_fjk5n"]
+[ext_resource type="Script" uid="uid://d38m48djn6q3y" path="res://nodes/spinner_handler.gd" id="14_dmoo1"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_dv0a3"]
 friction = 0.0
@@ -100,6 +101,9 @@ size = Vector2(122, 124)
 friction = 0.0
 bounce = 0.5
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rylax"]
+size = Vector2(85, 17)
+
 [node name="Game" type="Node" unique_id=1831980677]
 
 [node name="L_Flipper" type="Node2D" parent="." unique_id=1931680380]
@@ -146,7 +150,7 @@ position = Vector2(-62.601585, 1.0223004)
 texture = ExtResource("2_dv0a3")
 flip_h = true
 
-[node name="BallHandler" type="Node" parent="." unique_id=830938303 node_paths=PackedStringArray("pusher", "ball_teller", "ball", "camera", "blocker", "top_blocker", "top_detector")]
+[node name="BallHandler" type="Node" parent="." unique_id=830938303 node_paths=PackedStringArray("pusher", "ball_teller", "ball", "camera", "blocker", "top_blocker", "top_detector", "saver_timer", "saver_text")]
 script = ExtResource("3_6hfer")
 ball_spawn_pos = Vector2(616, -231)
 pusher = NodePath("../Pusher")
@@ -157,6 +161,12 @@ camera = NodePath("../Camera2D")
 blocker = NodePath("../Blocker")
 top_blocker = NodePath("../TopBlocker")
 top_detector = NodePath("../TopDetector")
+saver_timer = NodePath("BallSaver")
+saver_text = NodePath("../SaverDisplay")
+
+[node name="BallSaver" type="Timer" parent="BallHandler" unique_id=115837924]
+wait_time = 24.0
+one_shot = true
 
 [node name="FlipperHandler" type="Node" parent="." unique_id=1439584753 node_paths=PackedStringArray("l_flipper", "l_flipper_body", "l_flipper_sprite", "r_flipper", "r_flipper_body")]
 script = ExtResource("2_cpdmu")
@@ -789,15 +799,34 @@ texture = ExtResource("1_hneav")
 wait_time = 0.7
 one_shot = true
 
-[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1548844109]
+[node name="SaverDisplay" type="RichTextLabel" parent="." unique_id=1548844109]
+visible = false
 offset_left = -10.0
 offset_top = -98.0
 offset_right = 85.0
 offset_bottom = -58.0
 text = "SAVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SpinnerHandler" type="Node" parent="." unique_id=1609389511]
+script = ExtResource("14_dmoo1")
+
+[node name="Spinner" type="Area2D" parent="." unique_id=130231464]
+position = Vector2(466, -1805)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Spinner" unique_id=1632145015]
+position = Vector2(-17.5, 14.5)
+shape = SubResource("RectangleShape2D_rylax")
+
+[node name="Sprite2D" type="Sprite2D" parent="Spinner" unique_id=2044159384]
+position = Vector2(-19, 12.499974)
+scale = Vector2(0.703125, 0.16406254)
+texture = ExtResource("1_hneav")
 
 [connection signal="body_entered" from="L_Flipper/Area" to="L_Flipper/Area" method="_on_body_entered"]
 [connection signal="body_entered" from="R_Flipper/Area" to="R_Flipper/Area" method="_on_body_entered"]
+[connection signal="timeout" from="BallHandler/BallSaver" to="BallHandler" method="_on_ball_saver_timeout"]
 [connection signal="body_exited" from="TopDetector" to="BallHandler" method="_on_top_detector_body_exited"]
 [connection signal="body_entered" from="Pusher" to="BallHandler" method="_on_pusher_body_entered"]
 [connection signal="body_entered" from="LeftLoop" to="GameController" method="_on_left_loop_body_entered"]
@@ -813,3 +842,4 @@ text = "SAVER"
 [connection signal="timeout" from="RightSideBumper/Bumper_Body/Timer" to="RightSideBumper/Bumper_Body" method="_on_timer_timeout"]
 [connection signal="body_entered" from="LeftSideBumper/Bumper_Body" to="LeftSideBumper" method="_on_bumper_body_body_entered"]
 [connection signal="timeout" from="LeftSideBumper/Bumper_Body/Timer" to="LeftSideBumper/Bumper_Body" method="_on_timer_timeout"]
+[connection signal="body_entered" from="Spinner" to="SpinnerHandler" method="_on_spinner_body_entered"]
