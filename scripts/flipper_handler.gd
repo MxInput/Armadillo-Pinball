@@ -7,7 +7,12 @@ extends Node
 @export var r_flipper : Node2D
 @export var r_flipper_body : Flipper
 
+@export var upper_r_flipper : Node2D
+@export var upper_r_flipper_body : Flipper
+
 var gravity := 10.0
+
+@export var spinner_handler : Node
 
 func _physics_process(_delta: float) -> void:
 	if (Input.is_action_pressed("l_flip")):
@@ -18,6 +23,9 @@ func _physics_process(_delta: float) -> void:
 			
 			l_flipper_body.rotation_degrees -= l_flipper_body.get_amount()
 			l_flipper_body.add_inc()
+		
+		if (spinner_handler.is_kickback_active()):
+			spinner_handler.swap_to_right()
 			
 	if (Input.is_action_just_released("l_flip")):
 		l_flipper_body.clear_amount()
@@ -31,6 +39,9 @@ func _physics_process(_delta: float) -> void:
 			
 			r_flipper_body.rotation_degrees += r_flipper_body.get_amount()
 			r_flipper_body.add_inc()
+			
+		if (spinner_handler.is_kickback_active()):
+			spinner_handler.swap_to_left()
 			
 	if (Input.is_action_just_released("r_flip")):
 		r_flipper_body.clear_amount()

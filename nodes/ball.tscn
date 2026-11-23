@@ -1,14 +1,82 @@
 [gd_scene format=3 uid="uid://1hobgn30imj"]
 
-[ext_resource type="Texture2D" uid="uid://dqymllkegnbum" path="res://icon.svg" id="1_kqrp3"]
 [ext_resource type="Script" uid="uid://bllrtiksmcieh" path="res://scripts/ball_limiter.gd" id="1_op5rl"]
+[ext_resource type="Texture2D" uid="uid://cnuiamm8n5pft" path="res://assets/photos/ball.png" id="2_op5rl"]
+[ext_resource type="Texture2D" uid="uid://c4u83ykiuw1bd" path="res://assets/photos/star.png" id="3_f5mdm"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_g5j3c"]
 friction = 0.0
 bounce = 0.5
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g5j3c"]
-radius = 26.019224
+radius = 20.024984
+
+[sub_resource type="Curve" id="Curve_f5mdm"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.99999994, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_vwmbj"]
+curve = SubResource("Curve_f5mdm")
+
+[sub_resource type="Curve" id="Curve_523xv"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_cac0g"]
+curve = SubResource("Curve_523xv")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_f5mdm"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 2.0
+gravity = Vector3(0, 98, 0)
+scale_curve = SubResource("CurveTexture_vwmbj")
+scale_over_velocity_curve = SubResource("CurveTexture_cac0g")
+color = Color(0.98385996, 0.9799176, 0.9949778, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f5mdm"]
+atlas = ExtResource("2_op5rl")
+region = Rect2(0, 0, 52, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vwmbj"]
+atlas = ExtResource("2_op5rl")
+region = Rect2(52, 0, 52, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_523xv"]
+atlas = ExtResource("2_op5rl")
+region = Rect2(104, 0, 52, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cac0g"]
+atlas = ExtResource("2_op5rl")
+region = Rect2(156, 0, 52, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b8ktm"]
+atlas = ExtResource("2_op5rl")
+region = Rect2(208, 0, 52, 52)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0j5xx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f5mdm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vwmbj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_523xv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cac0g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b8ktm")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Ball" type="Node2D" unique_id=1348041227]
 
@@ -28,7 +96,15 @@ script = ExtResource("1_op5rl")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ball" unique_id=32068768]
 shape = SubResource("CircleShape2D_g5j3c")
 
-[node name="Sprite2D" type="Sprite2D" parent="Ball" unique_id=1769448458]
-position = Vector2(1.0000076, -1.999999)
-scale = Vector2(0.38671878, 0.3984375)
-texture = ExtResource("1_kqrp3")
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Ball" unique_id=838069625]
+position = Vector2(-1, -1)
+amount = 200
+texture = ExtResource("3_f5mdm")
+lifetime = 0.5
+speed_scale = 4.0
+process_material = SubResource("ParticleProcessMaterial_f5mdm")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Ball" unique_id=591116106]
+sprite_frames = SubResource("SpriteFrames_0j5xx")
+autoplay = "default"
+frame_progress = 0.4956055

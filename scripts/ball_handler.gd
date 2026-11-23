@@ -13,7 +13,7 @@ var lives := 3
 
 @export var camera : Camera2D
 
-@export var blocker : StaticBody2D
+@export var side_blocker : StaticBody2D
 
 @export var top_blocker : StaticBody2D
 @export var top_detector : Area2D
@@ -27,7 +27,7 @@ var current_y
 var max_y 
 
 var amount := 0.0
-var inc := 2.0
+var inc := 1.0
 var released := true
 
 var amt_to_reset := 0
@@ -46,6 +46,7 @@ func _ready() -> void:
 	ball_teller.text = "Balls Left: " + str(lives)
 	
 	top_blocker.find_child("CollisionShape2D").set_deferred("disabled",true)
+	side_blocker.find_child("CollisionShape2D").set_deferred("disabled",true)
 
 func _process(_delta: float) -> void:
 	if (amt_to_reset >= 100):
@@ -78,7 +79,7 @@ func _process(_delta: float) -> void:
 				camera.game_on = false
 		
 func disappear_prev_blocks() -> void:
-	blocker.visible = false
+	side_blocker.visible = false
 	
 	top_blocker.visible = false
 	top_blocker.find_child("CollisionShape2D").set_deferred("disabled",true)
@@ -131,8 +132,6 @@ func _physics_process(_delta: float) -> void:
 		if (saver_timer.is_stopped()):
 			activate_saver()
 			
-		blocker.visible = true	
-		
 		top_blocker.visible = true
 		top_blocker.find_child("CollisionShape2D").set_deferred("disabled",false)
 
@@ -141,7 +140,7 @@ func _on_upper_area_body_entered(body: Node2D) -> void:
 		has_pushed = true
 		
 		body.apply_impulse(Vector2(0, -500))
-		blocker.visible = true	
+		side_blocker.visible = true	
 		
 		if (saver_timer.is_stopped()):
 			activate_saver()
@@ -166,3 +165,14 @@ func _on_top_detector_body_exited(body: Node2D) -> void:
 
 func _on_ball_saver_timeout() -> void:
 	end_saver()
+
+func _on_side_detector_body_exited(body: Node2D) -> void:
+	if (body.name == "Ball"):
+		top_blocker.visible = true
+		top_blocker.find_child("CollisionShape2D").set_deferred("disabled",false)
+
+func _on_lower_below_area_body_entered(body: Node2D) -> void:
+	pass # Replace with function body.
+
+func _on_lower_below_area_body_exited(body: Node2D) -> void:
+	pass # Replace with function body.

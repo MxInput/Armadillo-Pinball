@@ -1,15 +1,79 @@
 [gd_scene format=3 uid="uid://7iruiedahdk2"]
 
-[ext_resource type="Texture2D" uid="uid://dqymllkegnbum" path="res://icon.svg" id="1_h5dkc"]
 [ext_resource type="Script" uid="uid://d2if8582d7np7" path="res://scripts/bumper_handler.gd" id="1_jw3pp"]
 [ext_resource type="PackedScene" uid="uid://cgjkwnhhqyher" path="res://nodes/points.tscn" id="2_jfcfo"]
+[ext_resource type="Texture2D" uid="uid://d2i8710bw7guh" path="res://assets/photos/bumper.png" id="3_jfcfo"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_iae2t"]
 friction = 0.0
 bounce = 1.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_fjk5n"]
-size = Vector2(98.0562, 109.60652)
+[sub_resource type="CircleShape2D" id="CircleShape2D_jfcfo"]
+radius = 38.832977
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yjebh"]
+atlas = ExtResource("3_jfcfo")
+region = Rect2(0, 0, 89, 97)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fcn2b"]
+atlas = ExtResource("3_jfcfo")
+region = Rect2(89, 0, 89, 97)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jesqf"]
+atlas = ExtResource("3_jfcfo")
+region = Rect2(178, 0, 89, 97)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eo354"]
+atlas = ExtResource("3_jfcfo")
+region = Rect2(267, 0, 89, 97)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vbnyt"]
+atlas = ExtResource("3_jfcfo")
+region = Rect2(356, 0, 89, 97)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4pypk"]
+atlas = ExtResource("3_jfcfo")
+region = Rect2(445, 0, 89, 97)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_notk6"]
+atlas = ExtResource("3_jfcfo")
+region = Rect2(534, 0, 89, 97)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2qsc"]
+atlas = ExtResource("3_jfcfo")
+region = Rect2(623, 0, 89, 97)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5blb6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yjebh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fcn2b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jesqf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eo354")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vbnyt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4pypk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_notk6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d2qsc")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
 
 [node name="Bumper" type="Node2D" unique_id=1881597779 node_paths=PackedStringArray("enter_timer")]
 script = ExtResource("1_jw3pp")
@@ -27,11 +91,14 @@ contact_monitor = true
 max_contacts_reported = 20
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bumper_Body" unique_id=1825745427]
-shape = SubResource("RectangleShape2D_fjk5n")
+shape = SubResource("CircleShape2D_jfcfo")
 
-[node name="Sprite2D" type="Sprite2D" parent="Bumper_Body" unique_id=1778159851]
-scale = Vector2(0.6796875, 0.7630884)
-texture = ExtResource("1_h5dkc")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Bumper_Body" unique_id=1350203466]
+position = Vector2(-3.1118417, -0.5625348)
+rotation = 2.0594885
+sprite_frames = SubResource("SpriteFrames_5blb6")
+autoplay = "default"
+frame_progress = 0.91573566
 
 [node name="Timer" type="Timer" parent="Bumper_Body" unique_id=604023870]
 wait_time = 0.7

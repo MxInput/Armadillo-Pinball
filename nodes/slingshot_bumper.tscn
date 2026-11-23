@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://cjf48chixdgds"]
+
+[ext_resource type="Texture2D" uid="uid://d2hjwbs4olv0y" path="res://assets/photos/slingshot_bumper.png" id="1_cll8j"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ubvaf"]
+friction = 0.0
+bounce = 0.5
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sqs48"]
+atlas = ExtResource("1_cll8j")
+region = Rect2(0, 0, 128, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rtp4l"]
+atlas = ExtResource("1_cll8j")
+region = Rect2(128, 0, 128, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xkm1p"]
+atlas = ExtResource("1_cll8j")
+region = Rect2(256, 0, 128, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5fhda"]
+atlas = ExtResource("1_cll8j")
+region = Rect2(384, 0, 128, 192)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7ef0l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sqs48")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rtp4l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xkm1p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5fhda")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Bumper_Body" type="RigidBody2D" unique_id=2070550790]
+collision_layer = 2
+physics_material_override = SubResource("PhysicsMaterial_ubvaf")
+freeze = true
+freeze_mode = 1
+contact_monitor = true
+max_contacts_reported = 20
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="." unique_id=1995038509]
+position = Vector2(124, 123)
+rotation = -1.9184176
+scale = Vector2(2, 2)
+polygon = PackedVector2Array(11.786499, -3.174675, 15.329281, -5.6136723, 23.40266, -5.879261, 46.38285, -7.657116, 80.68617, -6.9276333, 92.64973, -4.7200584, 94.65953, -2.928215, 95.47701, 2.154274, 94.455025, 4.9748344, 58.080288, 23.171768, 46.72299, 28.09739, 38.438374, 30.413681, 29.63604, 28.287903, 20.997307, 19.839691, 11.288963, 9.940292, 9.190628, 5.457329, 9.442764, 1.8260155)
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=996135503]
+position = Vector2(105.455315, 29.61253)
+sprite_frames = SubResource("SpriteFrames_7ef0l")
+autoplay = "default"
+frame_progress = 0.7769917
+
+[node name="Timer" type="Timer" parent="." unique_id=1045849809]
+wait_time = 0.7
+one_shot = true

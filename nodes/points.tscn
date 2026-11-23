@@ -1,12 +1,17 @@
 [gd_scene format=3 uid="uid://cgjkwnhhqyher"]
 
+[ext_resource type="FontFile" uid="uid://b3ysoadiydp3w" path="res://assets/fonts/FredokaOne-nRd1V.ttf" id="1_1bmov"]
 [ext_resource type="Script" uid="uid://dd17mk88wt7ao" path="res://scripts/points.gd" id="1_dbwlm"]
 
 [node name="Points" type="RichTextLabel" unique_id=1865685000]
 top_level = true
-offset_right = 104.0
-offset_bottom = 71.0
+z_index = 20
+offset_right = 109.0
+offset_bottom = 64.0
 theme_override_colors/default_color = Color(0.97516435, 0, 0.5738421, 1)
+theme_override_fonts/normal_font = ExtResource("1_1bmov")
 theme_override_font_sizes/normal_font_size = 50
 text = "200"
+horizontal_alignment = 1
+vertical_alignment = 1
 script = ExtResource("1_dbwlm")
