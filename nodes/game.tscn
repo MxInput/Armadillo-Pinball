@@ -22,6 +22,8 @@
 [ext_resource type="Script" uid="uid://d38m48djn6q3y" path="res://nodes/spinner_handler.gd" id="14_dmoo1"]
 [ext_resource type="Texture2D" uid="uid://dcpdf7ouksv0c" path="res://assets/photos/background.png" id="16_i1818"]
 [ext_resource type="Texture2D" uid="uid://cxfbxe32gdpgp" path="res://assets/photos/spinner.png" id="20_y7dl2"]
+[ext_resource type="Texture2D" uid="uid://dhdovq5qubt24" path="res://assets/photos/l_kickback_top.png" id="23_tvltm"]
+[ext_resource type="Texture2D" uid="uid://djxmnfrvmdxws" path="res://assets/photos/r_kickback_top.png" id="24_engdv"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_fjk5n"]
 friction = 0.0
@@ -214,7 +216,7 @@ size = Vector2(86.57909, 288.81598)
 size = Vector2(85.84413, 249.26276)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_827r2"]
-size = Vector2(133, 517.5)
+size = Vector2(126, 517.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i1818"]
 size = Vector2(133, 231)
@@ -397,7 +399,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_v6ob3")
 }],
-"loop": true,
+"loop": false,
 "name": &"check_spin",
 "speed": 8.0
 }, {
@@ -468,7 +470,7 @@ position = Vector2(128.49997, -1211.5)
 texture = ExtResource("16_i1818")
 
 [node name="RKickback" type="RigidBody2D" parent="." unique_id=1137215489]
-position = Vector2(478, -69)
+position = Vector2(478, -105)
 collision_mask = 4
 physics_material_override = SubResource("PhysicsMaterial_fjk5n")
 lock_rotation = true
@@ -482,14 +484,14 @@ position = Vector2(-16.259094, 31.137905)
 shape = SubResource("RectangleShape2D_3huci")
 
 [node name="RSprite" type="AnimatedSprite2D" parent="RKickback" unique_id=1167116160]
-position = Vector2(-19.000011, 25)
-rotation = -0.19443645
+position = Vector2(-9.000011, 25)
+rotation = 0.049684018
 sprite_frames = SubResource("SpriteFrames_827r2")
 animation = &"idle"
 flip_h = true
 
 [node name="LKickback" type="RigidBody2D" parent="." unique_id=1534502152]
-position = Vector2(-331, -63)
+position = Vector2(-331, -90)
 rotation = 0.26191887
 collision_mask = 4
 physics_material_override = SubResource("PhysicsMaterial_fjk5n")
@@ -505,7 +507,8 @@ rotation = -0.26177177
 shape = SubResource("RectangleShape2D_3huci")
 
 [node name="LSprite" type="AnimatedSprite2D" parent="LKickback" unique_id=757670244]
-position = Vector2(-20.000011, 23)
+position = Vector2(-36.37522, 14.927919)
+rotation = -0.27366477
 sprite_frames = SubResource("SpriteFrames_3huci")
 animation = &"appear"
 autoplay = "idle"
@@ -548,13 +551,15 @@ saver_text = NodePath("../SaverDisplay")
 wait_time = 24.0
 one_shot = true
 
-[node name="FlipperHandler" type="Node" parent="." unique_id=1439584753 node_paths=PackedStringArray("l_flipper", "l_flipper_body", "l_flipper_sprite", "r_flipper", "r_flipper_body", "spinner_handler")]
+[node name="FlipperHandler" type="Node" parent="." unique_id=1439584753 node_paths=PackedStringArray("l_flipper", "l_flipper_body", "l_flipper_sprite", "r_flipper", "r_flipper_body", "upper_r_flipper", "upper_r_flipper_body", "spinner_handler")]
 script = ExtResource("2_cpdmu")
 l_flipper = NodePath("../L_Flipper")
 l_flipper_body = NodePath("../L_Flipper/Area")
 l_flipper_sprite = NodePath("../L_Flipper/Area/Sprite2D")
 r_flipper = NodePath("../R_Flipper")
 r_flipper_body = NodePath("../R_Flipper/Area")
+upper_r_flipper = NodePath("../Upper_R_Flipper")
+upper_r_flipper_body = NodePath("../Upper_R_Flipper/Area")
 spinner_handler = NodePath("../SpinnerHandler")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=185367823 node_paths=PackedStringArray("ball")]
@@ -568,26 +573,26 @@ position_smoothing_speed = 20.0
 script = ExtResource("5_flw6b")
 ball = NodePath("../Ball")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1301002650]
+[node name="Walls" type="StaticBody2D" parent="." unique_id=1301002650]
 position = Vector2(-325, 20)
 collision_layer = 2
 physics_material_override = SubResource("PhysicsMaterial_s00i6")
 
-[node name="CollisionShape2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=995077201]
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="Walls" unique_id=995077201]
 position = Vector2(-100, -486.5)
 polygon = PackedVector2Array(19, 438.5, 98, 462.5, 106, 438.5, 366, 536.5, -15, 537.5, -16, -2061.5, 1184, -2061.5, 1184, 538.5, 583, 538.5, 840, 435.5, 849, 461.5, 932, 444.5, 924, -376.5, 984, -405.5, 980, 445.5, 1121, 449.5, 1102, -1499.5, 1097, -1553.5, 1085, -1612.5, 1073, -1667.5, 1052, -1718.5, 1025, -1760.5, 995, -1796.5, 959, -1839.5, 915, -1877.5, 885, -1905.5, 834, -1929.5, 776, -1947.5, 723, -1963.5, 648, -1970.5, 553, -1976.5, 448, -1979.5, 380, -1979.5, 323, -1969.5, 270, -1957.5, 253, -1955.5, 220, -1937.5, 175, -1911.5, 133, -1876.5, 96, -1831.5, 77, -1811.5, 55, -1768.5, 47, -1752.5, 37, -1715.5, 29, -1676.5, 27, -1653.5, 26, -1588.5, 30, -1561.5, 40, -1510.5, 46, -1483.5, 62, -1410.5, 98, -1313.5, 97, -1307.5, 52, -1298.5, 47, -1293.5, 37, -1274.5, 29, -1233.5, 23, -1212.5, 18, -1165.5, 16, -1128.5, 23, -1096.5, 40, -1037.5, 54, -976.5, 122, -704.5, 123, -697.5, 107, -686.5, 73, -680.5, 54, -672.5, 37, -660.5, 23, -644.5, 17, -626.5, 11, -606.5, 10, -547.5, 13, -536.5, 19, -521.5, 29, -499.5, 40, -481.5, 58, -463.5, 72, -450.5, 88, -443.5, 111, -444.5, 132, -444.5, 145, -439.5, 150, -435.5, 151, -416.5, 142, -403.5, 95, -358.5, 86, -350.5, 85, -209.5, 78, -137.5, 30, -132.5, 27, -21.5, 22, 120.5)
 
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1352596130]
+[node name="Sprite2D" type="Sprite2D" parent="Walls" unique_id=1352596130]
 position = Vector2(484, -1248)
 texture = ExtResource("7_s00i6")
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=11638456]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Walls" unique_id=11638456]
 polygon = PackedVector2Array(149, -1831, 100, -1824, 80, -1835, 42, -1953, 9, -2116, 8, -2181, 18, -2218, 42, -2260, 68, -2286, 116, -2308, 178, -2335, 246, -2358, 320, -2367, 410, -2372, 457, -2367, 523, -2363, 599, -2338, 659, -2313, 741, -2249, 746, -2242, 702, -2154, 642, -2064, 596, -1956, 555, -1828, 505, -1850, 501, -1861, 568, -1990, 632, -2133, 668, -2227, 581, -2288, 421, -2324, 286, -2313, 208, -2288, 145, -2260, 89, -2222, 67, -2200, 58, -2181, 55, -2144, 56, -2111, 66, -2057, 87, -1991)
 
-[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=2146527034]
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Walls" unique_id=2146527034]
 polygon = PackedVector2Array(331, -1466, 349, -1474, 377, -1497, 401, -1519, 415, -1536, 427, -1545, 442, -1552, 452, -1552, 461, -1551, 473, -1541, 484, -1530, 489, -1522, 494, -1510, 493, -1497, 490, -1487, 482, -1476, 473, -1465, 451, -1447, 434, -1435, 418, -1429, 408, -1424, 393, -1418, 380, -1415, 358, -1416, 342, -1419, 336, -1424, 336, -1428, 340, -1434, 346, -1445, 348, -1451, 348, -1458, 342, -1461, 336, -1462, 328, -1462, 327, -1465)
 
-[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1395103226]
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Walls" unique_id=1395103226]
 polygon = PackedVector2Array(809, -1140, 879, -1159, 871, -2021, 865, -2062, 853, -2101, 812, -2173, 800, -2187, 789, -2189, 748, -2087, 737, -2042, 711, -1960, 633, -1813, 626, -1806, 627, -1799, 698, -1787, 703, -1789, 705, -1802, 733, -1902, 764, -1966, 794, -2061, 797, -2061, 802, -2054, 807, -2017, 808, -1930, 804, -1804, 803, -1746, 802, -1617)
 
 [node name="SideBlocker" type="StaticBody2D" parent="." unique_id=1949324233]
@@ -739,7 +744,7 @@ shape = SubResource("RectangleShape2D_y7dl2")
 position = Vector2(596, -1991)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="UpperArea" unique_id=1736148029]
-position = Vector2(27, 191.25)
+position = Vector2(17, 191.25)
 shape = SubResource("RectangleShape2D_827r2")
 
 [node name="LowerArea" type="Area2D" parent="." unique_id=994756293]
@@ -830,12 +835,13 @@ text = "SAVER"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="SpinnerHandler" type="Node" parent="." unique_id=1609389511 node_paths=PackedStringArray("right_kb", "right_kb_sprite", "left_kb", "left_kb_sprite")]
+[node name="SpinnerHandler" type="Node" parent="." unique_id=1609389511 node_paths=PackedStringArray("right_kb", "right_kb_sprite", "left_kb", "left_kb_sprite", "spinner_sprite")]
 script = ExtResource("14_dmoo1")
 right_kb = NodePath("../RKickback")
 right_kb_sprite = NodePath("../RKickback/RSprite")
 left_kb = NodePath("../LKickback")
 left_kb_sprite = NodePath("../LKickback/LSprite")
+spinner_sprite = NodePath("../Spinner/Sprite2D")
 
 [node name="Spinner" type="Area2D" parent="." unique_id=130231464]
 position = Vector2(311, -1934)
@@ -851,8 +857,6 @@ rotation = 0.34377462
 sprite_frames = SubResource("SpriteFrames_8a8f1")
 animation = &"spin"
 autoplay = "dog_idle"
-frame = 6
-frame_progress = 1.0
 
 [node name="L_Flipper" type="Node2D" parent="." unique_id=1931680380]
 position = Vector2(-88, -46)
@@ -926,6 +930,24 @@ flip_h = true
 position = Vector2(-63.321404, 0.6327765)
 polygon = PackedVector2Array(-6.8745575, -11.052639, 14.255707, -12.637741, 29.072754, -13.843903, 36.351868, -13.964024, 41.181503, -12.669926, 45.493484, -9.443977, 47.873627, -6.735668, 48.770218, -2.3543282, 48.959686, 0.802269, 48.183228, 3.7000465, 45.216095, 7.046112, 41.024216, 11.099285, 35.159317, 13.668896, 24.464783, 14.9444065, 8.940613, 14.925825, -25.97142, 13.853382, -31.059868, 13.525213, -31.059868, 13.525213, -40.46031, 9.971097, -47.670082, 5.968693, -49.08429, 3.5192013, -49.01494, -0.60331917, -47.272552, -3.242281, -41.407654, -5.8118877)
 
+[node name="LKickbackCover" type="StaticBody2D" parent="." unique_id=132119368]
+position = Vector2(-364, -31)
+
+[node name="Sprite2D" type="Sprite2D" parent="LKickbackCover" unique_id=376258665]
+texture = ExtResource("23_tvltm")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="LKickbackCover" unique_id=1588140245]
+polygon = PackedVector2Array(-32, -28, -40, -25, -41, -3, -39, 3, 29, 26, 35, 25, 39, 21, 46, 1, 43, -3, 31, -16, 20, -21, 6, -24)
+
+[node name="RKickbackCover" type="StaticBody2D" parent="." unique_id=1089437516]
+position = Vector2(459, -29)
+
+[node name="Sprite2D" type="Sprite2D" parent="RKickbackCover" unique_id=1167506799]
+texture = ExtResource("24_engdv")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="RKickbackCover" unique_id=1515240556]
+polygon = PackedVector2Array(-33, -9, -38, -5, -42, 0, -43, 2, -33, 18, -29, 22, -22, 23, 23, 16, 38, 10, 44, 6, 44, -8, 43, -16, 39, -20, 29, -24, 8, -24, -7, -21, -23, -15)
+
 [connection signal="body_entered" from="RKickback" to="SpinnerHandler" method="_on_r_kickback_body_entered"]
 [connection signal="animation_finished" from="RKickback/RSprite" to="SpinnerHandler" method="_on_r_sprite_animation_finished"]
 [connection signal="body_entered" from="LKickback" to="SpinnerHandler" method="_on_l_kickback_body_entered"]
@@ -950,6 +972,7 @@ polygon = PackedVector2Array(-6.8745575, -11.052639, 14.255707, -12.637741, 29.0
 [connection signal="body_entered" from="LeftSideBumper/Bumper_Body" to="LeftSideBumper" method="_on_bumper_body_body_entered"]
 [connection signal="timeout" from="LeftSideBumper/Bumper_Body/Timer" to="LeftSideBumper" method="_on_timer_timeout"]
 [connection signal="body_entered" from="Spinner" to="SpinnerHandler" method="_on_spinner_body_entered"]
+[connection signal="animation_finished" from="Spinner/Sprite2D" to="SpinnerHandler" method="_on_sprite_2d_animation_finished"]
 [connection signal="body_entered" from="L_Flipper/Area" to="L_Flipper/Area" method="_on_body_entered"]
 [connection signal="body_entered" from="R_Flipper/Area" to="R_Flipper/Area" method="_on_body_entered"]
 [connection signal="body_entered" from="Upper_R_Flipper/Area" to="Upper_R_Flipper/Area" method="_on_body_entered"]

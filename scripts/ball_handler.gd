@@ -139,7 +139,7 @@ func _on_upper_area_body_entered(body: Node2D) -> void:
 	if (body.name == "Ball" && !has_pushed):
 		has_pushed = true
 		
-		body.apply_impulse(Vector2(0, -500))
+		body.apply_impulse(Vector2(0, -700))
 		side_blocker.visible = true	
 		
 		if (saver_timer.is_stopped()):

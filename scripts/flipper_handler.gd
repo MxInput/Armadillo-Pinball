@@ -40,12 +40,23 @@ func _physics_process(_delta: float) -> void:
 			r_flipper_body.rotation_degrees += r_flipper_body.get_amount()
 			r_flipper_body.add_inc()
 			
+		upper_r_flipper_body.hold()
+		if (upper_r_flipper_body.rotation_degrees < 52):
+			if (upper_r_flipper_body.get_amount() < 0.6):
+				upper_r_flipper_body.set_amount(0.6)
+			
+			upper_r_flipper_body.rotation_degrees += upper_r_flipper_body.get_amount()
+			upper_r_flipper_body.add_inc()
+			
 		if (spinner_handler.is_kickback_active()):
 			spinner_handler.swap_to_left()
 			
 	if (Input.is_action_just_released("r_flip")):
 		r_flipper_body.clear_amount()
 		r_flipper_body.release()
+		
+		upper_r_flipper_body.clear_amount()
+		upper_r_flipper_body.release()
 		
 	if l_flipper_body.is_released():
 		if (l_flipper_body.rotation_degrees < 15.0):
@@ -66,5 +77,14 @@ func _physics_process(_delta: float) -> void:
 			r_flipper_body.rotation_degrees = -15.0
 			
 			r_flipper_body.clear_amount()
+			
+		if (upper_r_flipper_body.rotation_degrees > -15.0):
+			upper_r_flipper_body.rotation_degrees -= upper_r_flipper_body.get_amount()
+			upper_r_flipper_body.add_inc()
+				
+		if (upper_r_flipper_body.rotation_degrees < -15.0):
+			upper_r_flipper_body.rotation_degrees = -15.0
+			
+			upper_r_flipper_body.clear_amount()
 					
 			
