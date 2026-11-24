@@ -11,6 +11,8 @@ var loop_status : LoopStatus = LoopStatus.NOT_IN_LOOP
 
 @export var animal_hit_area : Area2D
 
+@export var ball_handler : Node
+
 var initial_hit_amt := 5
 var hit_left := 5
 
@@ -70,12 +72,12 @@ func _on_timer_timeout() -> void:
 	end_ringing()
 
 func _on_left_loop_body_entered(body: Node2D) -> void:
-	if (body.name == "Ball" && !is_in_loop()):
+	if (body.name == "Ball" && !is_in_loop() && !ball_handler.in_top()):
 		body.apply_impulse(Vector2(0, -500))
 		enter_left_loop()
 
 func _on_right_loop_body_entered(body: Node2D) -> void:
-	if (body.name == "Ball" && !is_in_loop()):
+	if (body.name == "Ball" && !is_in_loop() && !ball_handler.in_top()):
 		body.apply_impulse(Vector2(0, -500))
 		enter_right_loop()
 
