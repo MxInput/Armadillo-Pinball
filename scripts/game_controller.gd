@@ -72,14 +72,20 @@ func _on_timer_timeout() -> void:
 	end_ringing()
 
 func _on_left_loop_body_entered(body: Node2D) -> void:
-	if (body.name == "Ball" && !is_in_loop() && !ball_handler.in_top()):
+	if (body.name == "Ball" && !is_in_loop() && ball_handler.not_in_top()):
+		body.linear_velocity = Vector2.ZERO
 		body.apply_impulse(Vector2(0, -500))
+		body.add_constant_force(Vector2(1000, -3000))
 		enter_left_loop()
 
 func _on_right_loop_body_entered(body: Node2D) -> void:
-	if (body.name == "Ball" && !is_in_loop() && !ball_handler.in_top()):
-		body.apply_impulse(Vector2(0, -500))
+	if (body.name == "Ball" && !is_in_loop() && ball_handler.not_in_top()):
+		body.linear_velocity = Vector2.ZERO
+		body.add_constant_force(Vector2(-1000, -2000))
 		enter_right_loop()
+		
+	if (body.name == "Ball" && from_left_loop()):
+		body.constant_force = Vector2.ZERO
 
 func _on_right_loop_body_exited(body: Node2D) -> void:
 	if (from_left_loop()):
@@ -95,3 +101,9 @@ func _on_animal_body_entered(body: Node2D) -> void:
 	
 		if (hit_left == 0):
 			end_ringing()
+
+func _on_stop_left_push_body_entered(body: Node2D) -> void:
+	if (body.name == "Ball" && from_left_loop() && ball_handler.not_in_top()):
+		body.linear_velocity = Vector2.ZERO
+		body.apply_impulse(Vector2(-60, 2000))
+		body.constant_force = Vector2(-60, 2000)

@@ -4,7 +4,7 @@ var lives := 3
 
 @export var ball_spawn_pos : Vector2
 
-@export var pusher : RigidBody2D
+@export var pusher : AnimatableBody2D
 
 @export var ball_teller : RichTextLabel
 
@@ -16,7 +16,8 @@ var lives := 3
 @export var side_blocker : StaticBody2D
 
 @export var saver_timer : Timer
-@export var saver_text : RichTextLabel
+@export var saver_text : AnimatedSprite2D
+var fade_in := false
 
 @export var game_controller : Node
 
@@ -26,11 +27,11 @@ var current_y
 var max_y 
 
 var amount := 0.0
-var inc := 1.0
+var inc := 0.9
 var released := true
 
 var amt_to_reset := 0
-var inc_amt := 2
+var inc_amt := 5
 
 var has_pushed := false
 var has_pushed_diag := false
@@ -42,6 +43,10 @@ var can_push := false
 
 var exited_top := false
 
+var initial_ball := true
+
+var move_ball := false
+
 func _ready() -> void:
 	current_y = pusher.global_position.y
 	max_y = current_y + max_dist
@@ -51,6 +56,25 @@ func _ready() -> void:
 	side_blocker.find_child("CollisionShape2D").set_deferred("disabled",true)
 
 func _process(_delta: float) -> void:
+	if (Input.is_action_pressed("ball")):
+		released = false
+		
+	if (Input.is_action_just_released("ball")):
+		released = true
+		amount = 0.0
+		
+	if (!saver_timer.is_stopped() && saver_timer.time_left < 6):
+		if (fade_in):
+			saver_text.modulate.a -= 0.05
+			
+			if (saver_text.modulate.a <= .3):
+				fade_in = false
+		else:
+			saver_text.modulate.a += 0.05
+			
+			if (saver_text.modulate.a >= 1):
+				fade_in = true
+				
 	if (amt_to_reset >= 100):
 		get_tree().reload_current_scene()
 		
@@ -71,14 +95,20 @@ func _process(_delta: float) -> void:
 			
 			if (lives > 0):
 				ball = temp_ball.instantiate()
+				ball.get_child(0).physics_material_override.absorbent = true
 				get_parent().add_child(ball)
-				ball.global_position = ball_spawn_pos
-				
-				ball.get_child(0).linear_velocity = Vector2.ZERO
+				move_ball = true
 				
 				camera.ball = ball
 			else:
 				camera.game_on = false
+				
+	if (move_ball):
+		ball.global_position = ball_spawn_pos
+		ball.get_child(0).linear_velocity = Vector2.ZERO
+		ball.get_child(0).constant_force = Vector2.ZERO
+		
+		move_ball = false
 		
 func disappear_prev_blocks() -> void:
 	side_blocker.find_child("CollisionShape2D").set_deferred("disabled",true)
@@ -90,6 +120,7 @@ func disappear_prev_blocks() -> void:
 	
 func lost_ball() -> void:
 	disappear_prev_blocks()
+	initial_ball = true
 	
 	lives -= 1
 	
@@ -101,14 +132,13 @@ func lost_ball() -> void:
 func activate_saver() -> void:
 	saver_timer.start()
 	saver_text.visible = true
+	saver_text.modulate.a = 1
 	
 func end_saver() -> void:
 	saver_text.visible = false
 	
-func _physics_process(_delta: float) -> void:
-	if (Input.is_action_pressed("ball")):
-		released = false
-		
+func _physics_process(delta: float) -> void:
+	if (!released):
 		pusher.global_position.y += amount
 		amount += inc
 		
@@ -116,33 +146,26 @@ func _physics_process(_delta: float) -> void:
 			pusher.global_position.y = max_y
 			amount = 0.0
 		
-	if (Input.is_action_just_released("ball")):
-		released = true
-		
 	if (released && pusher.global_position.y > current_y):
 		pusher.global_position.y -= amount
 		amount += inc
-		
+			
 		if (pusher.global_position.y <= current_y):
 			pusher.global_position.y = current_y
 			amount = 0.0
 			
 	if (can_push && ball.get_child(0).linear_velocity.y >= 0):
 		has_pushed = true
-		ball.get_child(0).apply_impulse(Vector2(-50, 0))
+		ball.get_child(0).apply_impulse(Vector2(-20, 0))
+		ball.get_child(0).add_constant_force(Vector2(-10, -2))
+		exited_top = true
 		
-		if (saver_timer.is_stopped()):
-			activate_saver()
-
 func _on_upper_area_body_entered(body: Node2D) -> void:
 	if (body.name == "Ball" && !has_pushed):
 		has_pushed = true
 		
-		body.add_constant_force(Vector2(-500, -2000))
+		body.add_constant_force(Vector2(-1000, -2000))
 		side_blocker.visible = true	
-		
-		if (saver_timer.is_stopped()):
-			activate_saver()
 
 func _on_lower_area_body_entered(body: Node2D) -> void:
 	if (body.name == "Ball" && !has_pushed && !left_already):
@@ -151,7 +174,6 @@ func _on_lower_area_body_entered(body: Node2D) -> void:
 func _on_lower_area_body_exited(body: Node2D) -> void:
 	left_already = true
 	can_push = false
-	exited_top = true
 
 func _on_pusher_body_entered(body: Node) -> void:
 	if (body.name == "Ball"):
@@ -160,23 +182,42 @@ func _on_pusher_body_entered(body: Node) -> void:
 
 func _on_top_detector_body_exited(body: Node2D) -> void:
 	if (body.name == "Ball"):
+		ball.get_child(0).physics_material_override.absorbent = false
+		
 		exited_top = true
 		
 		side_blocker.find_child("CollisionShape2D").set_deferred("disabled",false)
 		side_blocker.visible = true
+		
+		if (saver_timer.is_stopped() && initial_ball):
+			initial_ball = false
+			activate_saver()
 
 func _on_ball_saver_timeout() -> void:
 	end_saver()
 
-func _on_lower_below_area_body_entered(body: Node2D) -> void:
-	pass # Replace with function body.
-
-func _on_lower_below_area_body_exited(body: Node2D) -> void:
-	pass # Replace with function body.
-
 func _on_top_push_body_entered(body: Node2D) -> void:
-	if (body.name == "Ball" && (in_top() || game_controller.from_right_loop())):
+	if (body.name == "Ball" && (!not_in_top() || game_controller.from_right_loop())):
 		body.constant_force = Vector2(0, 0)
 		
-func in_top() -> bool:
+func not_in_top() -> bool:
 	return exited_top
+
+func _on_top_push_body_exited(body: Node2D) -> void:
+	if (body.name == "Ball" && (!not_in_top() || game_controller.from_right_loop())):
+		if (body.linear_velocity.x > 0):
+			body.apply_impulse(Vector2(-2000, 5000))
+
+
+func _on_side_detector_body_exited(body: Node2D) -> void:
+	if (body.name == "Ball"):
+		ball.get_child(0).physics_material_override.absorbent = false
+		ball.get_child(0).constant_force = Vector2(0.0, 0.0)
+		exited_top = true
+		
+		side_blocker.find_child("CollisionShape2D").set_deferred("disabled",false)
+		side_blocker.visible = true
+		
+		if (saver_timer.is_stopped() && initial_ball):
+			initial_ball = false
+			activate_saver()
