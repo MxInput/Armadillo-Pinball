@@ -51,6 +51,10 @@ var move_ball := false
 
 @export var right_loop_block : StaticBody2D
 
+@export var ball_save_anim : TextureRect
+
+@export var camera : Camera2D
+
 func _ready() -> void:
 	current_y = pusher.global_position.y
 	max_y = current_y + max_dist
@@ -91,6 +95,7 @@ func _process(_delta: float) -> void:
 			if (saver_timer.is_stopped()):
 				lost_ball()
 			else:
+				ball_save_anim.display_animation()
 				disappear_prev_blocks()
 			
 			ball.queue_free()

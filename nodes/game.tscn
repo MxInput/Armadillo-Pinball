@@ -28,6 +28,8 @@
 [ext_resource type="Texture2D" uid="uid://bvh22dy2561fv" path="res://assets/photos/score_display.png" id="14_5777o"]
 [ext_resource type="Script" uid="uid://d38m48djn6q3y" path="res://nodes/spinner_handler.gd" id="14_dmoo1"]
 [ext_resource type="Texture2D" uid="uid://dcpdf7ouksv0c" path="res://assets/photos/background.png" id="16_i1818"]
+[ext_resource type="Script" uid="uid://eq0prb62owf" path="res://nodes/ball_save_anim.gd" id="18_n8beo"]
+[ext_resource type="Texture2D" uid="uid://8u4rnqf43abk" path="res://assets/photos/save_bg.png" id="19_trsxp"]
 [ext_resource type="Texture2D" uid="uid://cxfbxe32gdpgp" path="res://assets/photos/spinner.png" id="20_y7dl2"]
 [ext_resource type="Texture2D" uid="uid://dhdovq5qubt24" path="res://assets/photos/l_kickback_top.png" id="23_tvltm"]
 [ext_resource type="Texture2D" uid="uid://djxmnfrvmdxws" path="res://assets/photos/r_kickback_top.png" id="24_engdv"]
@@ -35,6 +37,7 @@
 [ext_resource type="PackedScene" uid="uid://o2aro74828u4" path="res://nodes/sparkle.tscn" id="26_3huci"]
 [ext_resource type="Script" uid="uid://bymsp1y72ytat" path="res://nodes/change_sparkle_color.gd" id="26_urx1x"]
 [ext_resource type="Texture2D" uid="uid://dacp4gb7btayh" path="res://assets/photos/top_block.png" id="35_04f7f"]
+[ext_resource type="Texture2D" uid="uid://cf6p2u2ni8blv" path="res://assets/photos/bunny.png" id="36_ds6ls"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_fjk5n"]
 friction = 0.0
@@ -81,13 +84,13 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4axws")
 }, {
-"duration": 1.0,
+"duration": 0.9,
 "texture": SubResource("AtlasTexture_s00i6")
 }, {
-"duration": 1.0,
+"duration": 0.9,
 "texture": SubResource("AtlasTexture_h7es2")
 }, {
-"duration": 1.0,
+"duration": 0.8,
 "texture": SubResource("AtlasTexture_664bt")
 }, {
 "duration": 1.0,
@@ -122,13 +125,13 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4axws")
 }, {
-"duration": 1.0,
+"duration": 0.9,
 "texture": SubResource("AtlasTexture_s00i6")
 }, {
-"duration": 1.0,
+"duration": 0.9,
 "texture": SubResource("AtlasTexture_h7es2")
 }, {
-"duration": 1.0,
+"duration": 0.8,
 "texture": SubResource("AtlasTexture_664bt")
 }, {
 "duration": 1.0,
@@ -281,6 +284,175 @@ rough = true
 absorbent = true
 
 [sub_resource type="ImageTexture" id="ImageTexture_urx1x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6u3xe"]
+atlas = ExtResource("36_ds6ls")
+region = Rect2(0, 0, 592, 576)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u5h70"]
+atlas = ExtResource("36_ds6ls")
+region = Rect2(592, 0, 592, 576)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_io8my"]
+atlas = ExtResource("36_ds6ls")
+region = Rect2(1184, 0, 592, 576)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0bdro"]
+atlas = ExtResource("36_ds6ls")
+region = Rect2(1776, 0, 592, 576)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eo8no"]
+atlas = ExtResource("36_ds6ls")
+region = Rect2(2368, 0, 592, 576)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gpu37"]
+atlas = ExtResource("36_ds6ls")
+region = Rect2(2960, 0, 592, 576)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t0yqx"]
+atlas = ExtResource("36_ds6ls")
+region = Rect2(3552, 0, 592, 576)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i4s03"]
+atlas = ExtResource("36_ds6ls")
+region = Rect2(4144, 0, 592, 576)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_35h5c"]
+atlas = ExtResource("36_ds6ls")
+region = Rect2(4736, 0, 592, 576)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_msu21"]
+atlas = ExtResource("36_ds6ls")
+region = Rect2(5328, 0, 592, 576)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rkqyc"]
+atlas = ExtResource("36_ds6ls")
+region = Rect2(5920, 0, 592, 576)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xr8og"]
+atlas = ExtResource("36_ds6ls")
+region = Rect2(6512, 0, 592, 576)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2p78e"]
+atlas = ExtResource("36_ds6ls")
+region = Rect2(7104, 0, 592, 576)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i21mk"]
+atlas = ExtResource("36_ds6ls")
+region = Rect2(7696, 0, 592, 576)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o2dbb"]
+atlas = ExtResource("36_ds6ls")
+region = Rect2(8288, 0, 592, 576)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5pepo"]
+atlas = ExtResource("36_ds6ls")
+region = Rect2(8880, 0, 592, 576)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pws4g"]
+atlas = ExtResource("36_ds6ls")
+region = Rect2(9472, 0, 592, 576)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xbj6s"]
+atlas = ExtResource("36_ds6ls")
+region = Rect2(10064, 0, 592, 576)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jcljs"]
+atlas = ExtResource("36_ds6ls")
+region = Rect2(10656, 0, 592, 576)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sqbi6"]
+atlas = ExtResource("36_ds6ls")
+region = Rect2(11248, 0, 592, 576)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4jelh"]
+atlas = ExtResource("36_ds6ls")
+region = Rect2(11840, 0, 592, 576)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6iyfa"]
+atlas = ExtResource("36_ds6ls")
+region = Rect2(12432, 0, 592, 576)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jcydw"]
+atlas = ExtResource("36_ds6ls")
+region = Rect2(13024, 0, 592, 576)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jcydw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6u3xe")
+}, {
+"duration": 1.1,
+"texture": SubResource("AtlasTexture_u5h70")
+}, {
+"duration": 0.9,
+"texture": SubResource("AtlasTexture_io8my")
+}, {
+"duration": 0.7,
+"texture": SubResource("AtlasTexture_0bdro")
+}, {
+"duration": 0.6,
+"texture": SubResource("AtlasTexture_eo8no")
+}, {
+"duration": 1.1,
+"texture": SubResource("AtlasTexture_gpu37")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t0yqx")
+}, {
+"duration": 0.9,
+"texture": SubResource("AtlasTexture_i4s03")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_35h5c")
+}, {
+"duration": 1.1,
+"texture": SubResource("AtlasTexture_msu21")
+}, {
+"duration": 0.9,
+"texture": SubResource("AtlasTexture_rkqyc")
+}, {
+"duration": 0.8,
+"texture": SubResource("AtlasTexture_xr8og")
+}, {
+"duration": 0.6,
+"texture": SubResource("AtlasTexture_2p78e")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_i21mk")
+}, {
+"duration": 0.4,
+"texture": SubResource("AtlasTexture_o2dbb")
+}, {
+"duration": 1.1,
+"texture": SubResource("AtlasTexture_5pepo")
+}, {
+"duration": 0.6,
+"texture": SubResource("AtlasTexture_pws4g")
+}, {
+"duration": 0.9,
+"texture": SubResource("AtlasTexture_xbj6s")
+}, {
+"duration": 1.1,
+"texture": SubResource("AtlasTexture_jcljs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sqbi6")
+}, {
+"duration": 0.9,
+"texture": SubResource("AtlasTexture_4jelh")
+}, {
+"duration": 1.1,
+"texture": SubResource("AtlasTexture_6iyfa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jcydw")
+}],
+"loop": false,
+"name": &"default",
+"speed": 8.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_664bt"]
 size = Vector2(93.522766, 293.20093)
@@ -625,7 +797,9 @@ shape = SubResource("RectangleShape2D_3huci")
 position = Vector2(-9.000011, 25)
 rotation = 0.049684018
 sprite_frames = SubResource("SpriteFrames_827r2")
-animation = &"idle"
+animation = &"appear"
+frame = 5
+frame_progress = 1.0
 flip_h = true
 
 [node name="LKickback" type="RigidBody2D" parent="." unique_id=1534502152]
@@ -665,7 +839,7 @@ shape = SubResource("RectangleShape2D_iae2t")
 [node name="Sprite2D" type="Sprite2D" parent="Pusher" unique_id=2136685167]
 texture = ExtResource("10_664bt")
 
-[node name="BallHandler" type="Node" parent="." unique_id=830938303 node_paths=PackedStringArray("pusher", "ball", "camera", "side_blocker", "saver_timer", "saver_text", "game_controller", "sparkles_container", "ball_display", "right_loop_block")]
+[node name="BallHandler" type="Node" parent="." unique_id=830938303 node_paths=PackedStringArray("pusher", "ball", "camera", "side_blocker", "saver_timer", "saver_text", "game_controller", "sparkles_container", "ball_display", "right_loop_block", "ball_save_anim")]
 script = ExtResource("3_6hfer")
 ball_spawn_pos = Vector2(616, -318)
 pusher = NodePath("../Pusher")
@@ -679,6 +853,7 @@ game_controller = NodePath("../GameController")
 sparkles_container = NodePath("../Sparkles")
 ball_display = NodePath("../CanvasLayer/Balls")
 right_loop_block = NodePath("../RightLoopBlock")
+ball_save_anim = NodePath("../CanvasLayer/BallSave")
 
 [node name="BallSaver" type="Timer" parent="BallHandler" unique_id=115837924]
 wait_time = 24.0
@@ -889,8 +1064,26 @@ timer = NodePath("Timer")
 wait_time = 0.05
 one_shot = true
 
+[node name="BallSave" type="TextureRect" parent="CanvasLayer" unique_id=1704747893 node_paths=PackedStringArray("animation_sprite", "timer")]
+offset_left = 32.0
+offset_top = 942.0
+offset_right = 1103.0
+offset_bottom = 1260.0
+script = ExtResource("18_n8beo")
+animation_sprite = NodePath("BallSave")
+frames = ExtResource("19_trsxp")
+timer = NodePath("Timer")
+
+[node name="BallSave" type="AnimatedSprite2D" parent="CanvasLayer/BallSave" unique_id=803258701]
+position = Vector2(336, 21)
+sprite_frames = SubResource("SpriteFrames_jcydw")
+
+[node name="Timer" type="Timer" parent="CanvasLayer/BallSave" unique_id=247648568]
+wait_time = 0.2
+one_shot = true
+
 [node name="Ball" parent="." unique_id=1348041227 instance=ExtResource("6_iae2t")]
-position = Vector2(616, -318)
+position = Vector2(616, -1232)
 
 [node name="Bumper4" parent="." unique_id=1694720571 instance=ExtResource("7_7idfb")]
 position = Vector2(-380, -1026)
@@ -902,6 +1095,10 @@ points = 400
 
 [node name="Bumper7" parent="." unique_id=700199057 instance=ExtResource("7_7idfb")]
 position = Vector2(-351, -555)
+points = 400
+
+[node name="Bumper8" parent="." unique_id=1265203484 instance=ExtResource("7_7idfb")]
+position = Vector2(472, -2002)
 points = 400
 
 [node name="Bumper5" parent="." unique_id=62797856 instance=ExtResource("7_7idfb")]
@@ -1261,6 +1458,8 @@ polygon = PackedVector2Array(424, -2222, 435, -2210, 444, -2200, 454, -2188, 462
 [connection signal="timeout" from="CanvasLayer/Balls/Ball/Timer" to="CanvasLayer/Balls/Ball" method="_on_timer_timeout"]
 [connection signal="timeout" from="CanvasLayer/Balls/Ball2/Timer" to="CanvasLayer/Balls/Ball2" method="_on_timer_timeout"]
 [connection signal="timeout" from="CanvasLayer/Balls/Ball3/Timer" to="CanvasLayer/Balls/Ball3" method="_on_timer_timeout"]
+[connection signal="animation_finished" from="CanvasLayer/BallSave/BallSave" to="CanvasLayer/BallSave" method="_on_ball_save_animation_finished"]
+[connection signal="timeout" from="CanvasLayer/BallSave/Timer" to="CanvasLayer/BallSave" method="_on_timer_timeout"]
 [connection signal="body_entered" from="LeftLoop" to="GameController" method="_on_left_loop_body_entered"]
 [connection signal="body_exited" from="LeftLoop" to="GameController" method="_on_left_loop_body_exited"]
 [connection signal="body_entered" from="RightLoop" to="GameController" method="_on_right_loop_body_entered"]
