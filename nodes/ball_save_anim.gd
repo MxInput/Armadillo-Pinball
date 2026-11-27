@@ -68,7 +68,10 @@ func _on_timer_timeout() -> void:
 	texture = frames_container[frame_count]
 		
 	timer.start()
-	
+
+func _on_ball_loss_animation_finished() -> void:
+	disappear()
+
 func _on_ball_save_animation_finished() -> void:
 	if (saver_timer.paused):
 		saver_timer.paused = false

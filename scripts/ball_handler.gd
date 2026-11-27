@@ -52,8 +52,9 @@ var move_ball := false
 @export var right_loop_block : StaticBody2D
 
 @export var ball_save_anim : TextureRect
+@export var ball_loss_anim : TextureRect
 
-@export var camera : Camera2D
+var ball_active := true
 
 func _ready() -> void:
 	current_y = pusher.global_position.y
@@ -91,8 +92,9 @@ func _process(_delta: float) -> void:
 		amt_to_reset = 0
 		
 	if (lives > 0):
-		if (ball.get_child(0).global_position.y > 300):
+		if (ball_active && ball.get_child(0).global_position.y > 300):
 			if (saver_timer.is_stopped()):
+				ball_loss_anim.display_animation()
 				lost_ball()
 			else:
 				ball_save_anim.display_animation()
@@ -100,14 +102,9 @@ func _process(_delta: float) -> void:
 			
 			ball.queue_free()
 			
-			if (lives > 0):
-				ball = temp_ball.instantiate()
-				ball.get_child(0).physics_material_override.absorbent = true
-				get_parent().add_child(ball)
-				move_ball = true
-				
-				camera.ball = ball
-			else:
+			ball_active = false
+			
+			if (lives <= 0):
 				camera.game_on = false
 				
 	if (move_ball):
@@ -118,6 +115,7 @@ func _process(_delta: float) -> void:
 		move_ball = false
 		
 func disappear_prev_blocks() -> void:
+	camera.unfollow()
 	enable_right_loop_block()
 	
 	side_blocker.find_child("CollisionShape2D").set_deferred("disabled",true)
@@ -187,6 +185,11 @@ func _on_lower_area_body_exited(body: Node2D) -> void:
 
 func _on_pusher_body_entered(body: Node) -> void:
 	if (body.name == "Ball"):
+		if (body.find_child("Sprite2D").animation == "flail"):
+			body.find_child("GPUParticles2D").position.y = 14.0
+			body.find_child("Sprite2D").play("default")
+			camera.follow()
+			
 		left_already = false
 		has_pushed = false
 
@@ -247,3 +250,32 @@ func _on_side_detector_body_exited(body: Node2D) -> void:
 		if (saver_timer.is_stopped() && initial_ball):
 			initial_ball = false
 			activate_saver()
+
+func _on_ball_holder_body_entered(body: Node) -> void:
+	if (body.name == "Ball"):
+		if (body.find_child("Sprite2D").animation == "flail"):
+			camera.follow()
+			body.find_child("GPUParticles2D").position.y = 14.0
+			body.find_child("Sprite2D").play("default")
+
+func _on_ball_save_animation_finished() -> void:
+	if (lives > 0):
+		ball_active = true
+		
+		ball = temp_ball.instantiate()
+		ball.get_child(0).physics_material_override.absorbent = true
+		get_parent().add_child(ball)
+		move_ball = true
+				
+		camera.ball = ball
+
+func _on_ball_loss_animation_finished() -> void:
+	if (lives > 0):
+		ball_active = true
+		
+		ball = temp_ball.instantiate()
+		ball.get_child(0).physics_material_override.absorbent = true
+		get_parent().add_child(ball)
+		move_ball = true
+				
+		camera.ball = ball

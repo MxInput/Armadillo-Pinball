@@ -30,7 +30,9 @@
 [ext_resource type="Texture2D" uid="uid://dcpdf7ouksv0c" path="res://assets/photos/background.png" id="16_i1818"]
 [ext_resource type="Script" uid="uid://eq0prb62owf" path="res://nodes/ball_save_anim.gd" id="18_n8beo"]
 [ext_resource type="Texture2D" uid="uid://8u4rnqf43abk" path="res://assets/photos/save_bg.png" id="19_trsxp"]
+[ext_resource type="Texture2D" uid="uid://cb6ypoamr4lct" path="res://assets/photos/ball_lost.png" id="20_trsxp"]
 [ext_resource type="Texture2D" uid="uid://cxfbxe32gdpgp" path="res://assets/photos/spinner.png" id="20_y7dl2"]
+[ext_resource type="Texture2D" uid="uid://b5mw8cue8jofn" path="res://assets/photos/loss_bg.png" id="21_trsxp"]
 [ext_resource type="Texture2D" uid="uid://dhdovq5qubt24" path="res://assets/photos/l_kickback_top.png" id="23_tvltm"]
 [ext_resource type="Texture2D" uid="uid://djxmnfrvmdxws" path="res://assets/photos/r_kickback_top.png" id="24_engdv"]
 [ext_resource type="Texture2D" uid="uid://dlysngijtqmiv" path="res://assets/photos/saver.png" id="25_rylax"]
@@ -168,7 +170,10 @@ animations = [{
 friction = 0.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iae2t"]
-size = Vector2(138, 64.375)
+size = Vector2(138, 66.875)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n8beo"]
+size = Vector2(138, 75.375)
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_s00i6"]
 friction = 0.0
@@ -448,6 +453,77 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_jcydw")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_efx7p"]
+atlas = ExtResource("20_trsxp")
+region = Rect2(0, 0, 1070, 1000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_87af6"]
+atlas = ExtResource("20_trsxp")
+region = Rect2(1070, 0, 1070, 1000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rsj38"]
+atlas = ExtResource("20_trsxp")
+region = Rect2(2140, 0, 1070, 1000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_st46l"]
+atlas = ExtResource("20_trsxp")
+region = Rect2(3210, 0, 1070, 1000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qh4o6"]
+atlas = ExtResource("20_trsxp")
+region = Rect2(4280, 0, 1070, 1000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pf2fr"]
+atlas = ExtResource("20_trsxp")
+region = Rect2(5350, 0, 1070, 1000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p2hq1"]
+atlas = ExtResource("20_trsxp")
+region = Rect2(6420, 0, 1070, 1000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s7trm"]
+atlas = ExtResource("20_trsxp")
+region = Rect2(7490, 0, 1070, 1000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ll5s"]
+atlas = ExtResource("20_trsxp")
+region = Rect2(8560, 0, 1070, 1000)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xm65l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_efx7p")
+}, {
+"duration": 1.1,
+"texture": SubResource("AtlasTexture_87af6")
+}, {
+"duration": 0.9,
+"texture": SubResource("AtlasTexture_rsj38")
+}, {
+"duration": 0.9,
+"texture": SubResource("AtlasTexture_st46l")
+}, {
+"duration": 0.9,
+"texture": SubResource("AtlasTexture_qh4o6")
+}, {
+"duration": 0.8,
+"texture": SubResource("AtlasTexture_pf2fr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p2hq1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s7trm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ll5s")
 }],
 "loop": false,
 "name": &"default",
@@ -833,15 +909,21 @@ collision_mask = 4
 physics_material_override = SubResource("PhysicsMaterial_rylax")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pusher" unique_id=833158930]
-position = Vector2(0, -96.8125)
+position = Vector2(0, -92.5625)
 shape = SubResource("RectangleShape2D_iae2t")
 
 [node name="Sprite2D" type="Sprite2D" parent="Pusher" unique_id=2136685167]
 texture = ExtResource("10_664bt")
 
-[node name="BallHandler" type="Node" parent="." unique_id=830938303 node_paths=PackedStringArray("pusher", "ball", "camera", "side_blocker", "saver_timer", "saver_text", "game_controller", "sparkles_container", "ball_display", "right_loop_block", "ball_save_anim")]
+[node name="Pusher" type="Area2D" parent="Pusher" unique_id=1435731628]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pusher/Pusher" unique_id=818041420]
+position = Vector2(0, -102.3125)
+shape = SubResource("RectangleShape2D_n8beo")
+
+[node name="BallHandler" type="Node" parent="." unique_id=830938303 node_paths=PackedStringArray("pusher", "ball", "camera", "side_blocker", "saver_timer", "saver_text", "game_controller", "sparkles_container", "ball_display", "right_loop_block", "ball_save_anim", "ball_loss_anim")]
 script = ExtResource("3_6hfer")
-ball_spawn_pos = Vector2(616, -318)
+ball_spawn_pos = Vector2(616, -813)
 pusher = NodePath("../Pusher")
 ball = NodePath("../Ball")
 temp_ball = ExtResource("6_iae2t")
@@ -854,6 +936,7 @@ sparkles_container = NodePath("../Sparkles")
 ball_display = NodePath("../CanvasLayer/Balls")
 right_loop_block = NodePath("../RightLoopBlock")
 ball_save_anim = NodePath("../CanvasLayer/BallSave")
+ball_loss_anim = NodePath("../CanvasLayer/BallLoss")
 
 [node name="BallSaver" type="Timer" parent="BallHandler" unique_id=115837924]
 wait_time = 24.0
@@ -960,6 +1043,8 @@ position = Vector2(606, -175)
 physics_material_override = SubResource("PhysicsMaterial_7idfb")
 freeze = true
 freeze_mode = 1
+contact_monitor = true
+max_contacts_reported = 20
 
 [node name="CollisionShape2D" type="CollisionPolygon2D" parent="BallHolder" unique_id=1192807825]
 position = Vector2(18, 2)
@@ -1064,7 +1149,7 @@ timer = NodePath("Timer")
 wait_time = 0.05
 one_shot = true
 
-[node name="BallSave" type="TextureRect" parent="CanvasLayer" unique_id=1704747893 node_paths=PackedStringArray("animation_sprite", "timer")]
+[node name="BallSave" type="TextureRect" parent="CanvasLayer" unique_id=1704747893 node_paths=PackedStringArray("animation_sprite", "timer", "saver_timer")]
 offset_left = 32.0
 offset_top = 942.0
 offset_right = 1103.0
@@ -1073,17 +1158,42 @@ script = ExtResource("18_n8beo")
 animation_sprite = NodePath("BallSave")
 frames = ExtResource("19_trsxp")
 timer = NodePath("Timer")
+saver_timer = NodePath("../../BallHandler/BallSaver")
 
 [node name="BallSave" type="AnimatedSprite2D" parent="CanvasLayer/BallSave" unique_id=803258701]
 position = Vector2(336, 21)
 sprite_frames = SubResource("SpriteFrames_jcydw")
+frame = 22
+frame_progress = 1.0
 
 [node name="Timer" type="Timer" parent="CanvasLayer/BallSave" unique_id=247648568]
 wait_time = 0.2
 one_shot = true
 
+[node name="BallLoss" type="TextureRect" parent="CanvasLayer" unique_id=1865841942 node_paths=PackedStringArray("animation_sprite", "timer", "saver_timer")]
+offset_left = 32.0
+offset_top = 942.0
+offset_right = 1103.0
+offset_bottom = 1260.0
+script = ExtResource("18_n8beo")
+animation_sprite = NodePath("BallLoss")
+frames = ExtResource("21_trsxp")
+timer = NodePath("Timer")
+saver_timer = NodePath("../../BallHandler/BallSaver")
+
+[node name="BallLoss" type="AnimatedSprite2D" parent="CanvasLayer/BallLoss" unique_id=459246354]
+position = Vector2(593, 109)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_xm65l")
+frame = 8
+frame_progress = 1.0
+
+[node name="Timer" type="Timer" parent="CanvasLayer/BallLoss" unique_id=1234231220]
+wait_time = 0.2
+one_shot = true
+
 [node name="Ball" parent="." unique_id=1348041227 instance=ExtResource("6_iae2t")]
-position = Vector2(616, -1232)
+position = Vector2(616, -813)
 
 [node name="Bumper4" parent="." unique_id=1694720571 instance=ExtResource("7_7idfb")]
 position = Vector2(-380, -1026)
@@ -1451,15 +1561,21 @@ polygon = PackedVector2Array(424, -2222, 435, -2210, 444, -2200, 454, -2188, 462
 [connection signal="animation_finished" from="RKickback/RSprite" to="SpinnerHandler" method="_on_r_sprite_animation_finished"]
 [connection signal="body_entered" from="LKickback" to="SpinnerHandler" method="_on_l_kickback_body_entered"]
 [connection signal="animation_finished" from="LKickback/LSprite" to="SpinnerHandler" method="_on_l_sprite_animation_finished"]
+[connection signal="body_entered" from="Pusher/Pusher" to="BallHandler" method="_on_pusher_body_entered"]
 [connection signal="timeout" from="BallHandler/BallSaver" to="BallHandler" method="_on_ball_saver_timeout"]
 [connection signal="body_exited" from="SideDetector" to="BallHandler" method="_on_side_detector_body_exited"]
+[connection signal="body_entered" from="BallHolder" to="BallHandler" method="_on_ball_holder_body_entered"]
 [connection signal="timeout" from="CanvasLayer/LifeTeller/Timer" to="CanvasLayer/LifeTeller" method="_on_timer_timeout"]
 [connection signal="timeout" from="CanvasLayer/ScoreDisplay/Timer" to="CanvasLayer/ScoreDisplay" method="_on_timer_timeout"]
 [connection signal="timeout" from="CanvasLayer/Balls/Ball/Timer" to="CanvasLayer/Balls/Ball" method="_on_timer_timeout"]
 [connection signal="timeout" from="CanvasLayer/Balls/Ball2/Timer" to="CanvasLayer/Balls/Ball2" method="_on_timer_timeout"]
 [connection signal="timeout" from="CanvasLayer/Balls/Ball3/Timer" to="CanvasLayer/Balls/Ball3" method="_on_timer_timeout"]
+[connection signal="animation_finished" from="CanvasLayer/BallSave/BallSave" to="BallHandler" method="_on_ball_save_animation_finished"]
 [connection signal="animation_finished" from="CanvasLayer/BallSave/BallSave" to="CanvasLayer/BallSave" method="_on_ball_save_animation_finished"]
 [connection signal="timeout" from="CanvasLayer/BallSave/Timer" to="CanvasLayer/BallSave" method="_on_timer_timeout"]
+[connection signal="animation_finished" from="CanvasLayer/BallLoss/BallLoss" to="BallHandler" method="_on_ball_loss_animation_finished"]
+[connection signal="animation_finished" from="CanvasLayer/BallLoss/BallLoss" to="CanvasLayer/BallLoss" method="_on_ball_loss_animation_finished"]
+[connection signal="timeout" from="CanvasLayer/BallLoss/Timer" to="CanvasLayer/BallLoss" method="_on_timer_timeout"]
 [connection signal="body_entered" from="LeftLoop" to="GameController" method="_on_left_loop_body_entered"]
 [connection signal="body_exited" from="LeftLoop" to="GameController" method="_on_left_loop_body_exited"]
 [connection signal="body_entered" from="RightLoop" to="GameController" method="_on_right_loop_body_entered"]
