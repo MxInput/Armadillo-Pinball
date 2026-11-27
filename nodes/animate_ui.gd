@@ -18,7 +18,7 @@ func _ready() -> void:
 		var region := Rect2()
 		var position := Rect2()
 		
-		region.size = Vector2((frames.get_size().x/num_frames), 49)
+		region.size = Vector2((frames.get_size().x/num_frames), frames.get_height())
 		region.position = Vector2((frames.get_size().x/num_frames) * count, 0)
 		current_icon.region = region
 		

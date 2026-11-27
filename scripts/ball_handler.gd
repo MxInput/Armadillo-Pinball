@@ -6,8 +6,6 @@ var lives := 3
 
 @export var pusher : AnimatableBody2D
 
-@export var ball_teller : RichTextLabel
-
 @export var ball : Node2D
 @export var temp_ball : PackedScene
 
@@ -50,6 +48,8 @@ var move_ball := false
 @export var sparkles_container : Node
 
 @export var ball_display : HBoxContainer
+
+@export var right_loop_block : StaticBody2D
 
 func _ready() -> void:
 	current_y = pusher.global_position.y
@@ -113,6 +113,8 @@ func _process(_delta: float) -> void:
 		move_ball = false
 		
 func disappear_prev_blocks() -> void:
+	enable_right_loop_block()
+	
 	side_blocker.find_child("CollisionShape2D").set_deferred("disabled",true)
 	side_blocker.visible = false
 	
@@ -131,12 +133,8 @@ func lost_ball() -> void:
 	
 	lives -= 1
 	
-	if (lives == 0):
-		ball_teller.text = "GAME OVER"
-		ball_display.get_child(0).show_loss()
-	else:
-		ball_display.get_child(lives).show_loss()
-	
+	ball_display.get_child(lives).show_loss()
+
 func activate_saver() -> void:
 	saver_timer.start()
 	saver_text.visible = true
@@ -173,7 +171,6 @@ func _on_upper_area_body_entered(body: Node2D) -> void:
 		has_pushed = true
 		
 		body.add_constant_force(Vector2(-1000, -2000))
-		side_blocker.visible = true	
 
 func _on_lower_area_body_entered(body: Node2D) -> void:
 	if (body.name == "Ball" && !has_pushed && !left_already):
@@ -188,14 +185,27 @@ func _on_pusher_body_entered(body: Node) -> void:
 		left_already = false
 		has_pushed = false
 
+func enable_side_block() -> void:
+	side_blocker.find_child("CollisionShape2D").set_deferred("disabled",false)
+	side_blocker.visible = true
+	side_blocker.find_child("Sprite2D").play("default")	
+	
+func enable_right_loop_block() -> void:
+	right_loop_block.find_child("CollisionPolygon2D").set_deferred("disabled",false)
+	right_loop_block.visible = true
+	right_loop_block.find_child("AnimatedSprite2D").play("default")	
+	
 func _on_top_detector_body_exited(body: Node2D) -> void:
 	if (body.name == "Ball"):
 		ball.get_child(0).physics_material_override.absorbent = false
 		
 		exited_top = true
 		
-		side_blocker.find_child("CollisionShape2D").set_deferred("disabled",false)
-		side_blocker.visible = true
+		if (!side_blocker.visible):
+			right_loop_block.find_child("CollisionPolygon2D").set_deferred("disabled",true)
+			right_loop_block.visible = false
+			
+			enable_side_block()
 		
 		if (saver_timer.is_stopped() && initial_ball):
 			initial_ball = false
@@ -223,8 +233,11 @@ func _on_side_detector_body_exited(body: Node2D) -> void:
 		ball.get_child(0).constant_force = Vector2(0.0, 0.0)
 		exited_top = true
 		
-		side_blocker.find_child("CollisionShape2D").set_deferred("disabled",false)
-		side_blocker.visible = true
+		right_loop_block.find_child("CollisionPolygon2D").set_deferred("disabled",true)
+		right_loop_block.visible = false
+			
+		if (!side_blocker.visible):
+			enable_side_block()
 		
 		if (saver_timer.is_stopped() && initial_ball):
 			initial_ball = false
