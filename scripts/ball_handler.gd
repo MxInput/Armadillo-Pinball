@@ -47,11 +47,13 @@ var initial_ball := true
 
 var move_ball := false
 
+@export var sparkles_container : Node
+
+@export var ball_display : HBoxContainer
+
 func _ready() -> void:
 	current_y = pusher.global_position.y
 	max_y = current_y + max_dist
-	
-	ball_teller.text = "Balls Left: " + str(lives)
 	
 	side_blocker.find_child("CollisionShape2D").set_deferred("disabled",true)
 
@@ -118,6 +120,11 @@ func disappear_prev_blocks() -> void:
 	
 	has_pushed = false
 	
+	for sparkle in sparkles_container.get_children():
+		if (sparkle.find_child("AnimatedSprite2D").animation == "temp"):
+			sparkle.find_child("AnimatedSprite2D").play_backwards("default")
+			sparkle.backwards = true
+	
 func lost_ball() -> void:
 	disappear_prev_blocks()
 	initial_ball = true
@@ -126,8 +133,9 @@ func lost_ball() -> void:
 	
 	if (lives == 0):
 		ball_teller.text = "GAME OVER"
+		ball_display.get_child(0).show_loss()
 	else:
-		ball_teller.text = "Balls Left: " + str(lives)
+		ball_display.get_child(lives).show_loss()
 	
 func activate_saver() -> void:
 	saver_timer.start()

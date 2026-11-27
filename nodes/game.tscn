@@ -18,6 +18,10 @@
 [ext_resource type="Texture2D" uid="uid://dilc4v3bk3xfw" path="res://assets/photos/pusher.png" id="10_664bt"]
 [ext_resource type="Script" uid="uid://bgepo15j2m0pu" path="res://scripts/game_controller.gd" id="10_ff8ca"]
 [ext_resource type="PackedScene" uid="uid://dcnnducym6sp3" path="res://nodes/telephone.tscn" id="10_fjk5n"]
+[ext_resource type="Script" uid="uid://dhwffiq1j43mh" path="res://nodes/animate_ui.gd" id="12_e8xm5"]
+[ext_resource type="Script" uid="uid://bvot6bq6vvg2t" path="res://nodes/ball_icon_animator.gd" id="12_fflsj"]
+[ext_resource type="Texture2D" uid="uid://787bs5pcxcx" path="res://assets/photos/balls_title.png" id="13_bj5qg"]
+[ext_resource type="Texture2D" uid="uid://bqa2dkydnpoxo" path="res://assets/photos/ball_icon.png" id="13_qbqap"]
 [ext_resource type="PackedScene" uid="uid://cjf48chixdgds" path="res://nodes/slingshot_bumper.tscn" id="14_15wb7"]
 [ext_resource type="Script" uid="uid://d38m48djn6q3y" path="res://nodes/spinner_handler.gd" id="14_dmoo1"]
 [ext_resource type="Texture2D" uid="uid://dcpdf7ouksv0c" path="res://assets/photos/background.png" id="16_i1818"]
@@ -25,6 +29,8 @@
 [ext_resource type="Texture2D" uid="uid://dhdovq5qubt24" path="res://assets/photos/l_kickback_top.png" id="23_tvltm"]
 [ext_resource type="Texture2D" uid="uid://djxmnfrvmdxws" path="res://assets/photos/r_kickback_top.png" id="24_engdv"]
 [ext_resource type="Texture2D" uid="uid://dlysngijtqmiv" path="res://assets/photos/saver.png" id="25_rylax"]
+[ext_resource type="PackedScene" uid="uid://o2aro74828u4" path="res://nodes/sparkle.tscn" id="26_3huci"]
+[ext_resource type="Script" uid="uid://bymsp1y72ytat" path="res://nodes/change_sparkle_color.gd" id="26_urx1x"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_fjk5n"]
 friction = 0.0
@@ -209,6 +215,8 @@ animations = [{
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7idfb"]
 rough = true
 absorbent = true
+
+[sub_resource type="ImageTexture" id="ImageTexture_urx1x"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_664bt"]
 size = Vector2(93.522766, 293.20093)
@@ -550,11 +558,11 @@ shape = SubResource("RectangleShape2D_iae2t")
 [node name="Sprite2D" type="Sprite2D" parent="Pusher" unique_id=2136685167]
 texture = ExtResource("10_664bt")
 
-[node name="BallHandler" type="Node" parent="." unique_id=830938303 node_paths=PackedStringArray("pusher", "ball_teller", "ball", "camera", "side_blocker", "saver_timer", "saver_text", "game_controller")]
+[node name="BallHandler" type="Node" parent="." unique_id=830938303 node_paths=PackedStringArray("pusher", "ball_teller", "ball", "camera", "side_blocker", "saver_timer", "saver_text", "game_controller", "sparkles_container", "ball_display")]
 script = ExtResource("3_6hfer")
 ball_spawn_pos = Vector2(616, -318)
 pusher = NodePath("../Pusher")
-ball_teller = NodePath("../CanvasLayer/LifeTeller")
+ball_teller = NodePath("")
 ball = NodePath("../Ball")
 temp_ball = ExtResource("6_iae2t")
 camera = NodePath("../Camera2D")
@@ -562,6 +570,8 @@ side_blocker = NodePath("../SideBlocker")
 saver_timer = NodePath("BallSaver")
 saver_text = NodePath("../SaveDisplay")
 game_controller = NodePath("../GameController")
+sparkles_container = NodePath("../Sparkles")
+ball_display = NodePath("../CanvasLayer/Balls")
 
 [node name="BallSaver" type="Timer" parent="BallHandler" unique_id=115837924]
 wait_time = 24.0
@@ -680,15 +690,25 @@ texture = ExtResource("9_h7es2")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1994599675]
 
 [node name="PointTeller" type="RichTextLabel" parent="CanvasLayer" unique_id=1434408607]
-offset_right = 126.0
+offset_left = 1004.0
+offset_right = 1130.0
 offset_bottom = 40.0
 text = "POINTS: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="LifeTeller" type="RichTextLabel" parent="CanvasLayer" unique_id=1575728924]
+[node name="LifeTeller" type="TextureRect" parent="CanvasLayer" unique_id=1476932880 node_paths=PackedStringArray("timer")]
+offset_left = 1004.0
 offset_top = 45.0
-offset_right = 126.0
+offset_right = 1130.0
 offset_bottom = 85.0
-text = "Balls Left:"
+script = ExtResource("12_e8xm5")
+frames = ExtResource("13_bj5qg")
+timer = NodePath("Timer")
+
+[node name="Timer" type="Timer" parent="CanvasLayer/LifeTeller" unique_id=1481773934]
+wait_time = 0.2
+one_shot = true
 
 [node name="Time" type="RichTextLabel" parent="CanvasLayer" unique_id=2115380244]
 visible = false
@@ -696,6 +716,46 @@ offset_top = 96.0
 offset_right = 126.0
 offset_bottom = 136.0
 text = "2:00"
+
+[node name="Balls" type="HBoxContainer" parent="CanvasLayer" unique_id=1635779597]
+offset_left = 1015.0
+offset_top = 88.0
+offset_right = 1055.0
+offset_bottom = 128.0
+alignment = 1
+
+[node name="Ball" type="TextureRect" parent="CanvasLayer/Balls" unique_id=1620825125 node_paths=PackedStringArray("timer")]
+layout_mode = 2
+texture = SubResource("ImageTexture_urx1x")
+script = ExtResource("12_fflsj")
+all_ball_icon = ExtResource("13_qbqap")
+timer = NodePath("Timer")
+
+[node name="Timer" type="Timer" parent="CanvasLayer/Balls/Ball" unique_id=2063127796]
+wait_time = 0.05
+one_shot = true
+
+[node name="Ball2" type="TextureRect" parent="CanvasLayer/Balls" unique_id=1432094265 node_paths=PackedStringArray("timer")]
+layout_mode = 2
+texture = SubResource("ImageTexture_urx1x")
+script = ExtResource("12_fflsj")
+all_ball_icon = ExtResource("13_qbqap")
+timer = NodePath("Timer")
+
+[node name="Timer" type="Timer" parent="CanvasLayer/Balls/Ball2" unique_id=1925410170]
+wait_time = 0.05
+one_shot = true
+
+[node name="Ball3" type="TextureRect" parent="CanvasLayer/Balls" unique_id=53625872 node_paths=PackedStringArray("timer")]
+layout_mode = 2
+texture = SubResource("ImageTexture_urx1x")
+script = ExtResource("12_fflsj")
+all_ball_icon = ExtResource("13_qbqap")
+timer = NodePath("Timer")
+
+[node name="Timer" type="Timer" parent="CanvasLayer/Balls/Ball3" unique_id=494915449]
+wait_time = 0.05
+one_shot = true
 
 [node name="Ball" parent="." unique_id=1348041227 instance=ExtResource("6_iae2t")]
 position = Vector2(616, -318)
@@ -969,12 +1029,94 @@ sprite_frames = SubResource("SpriteFrames_kknib")
 autoplay = "default"
 frame_progress = 0.5036756
 
+[node name="Sparkles" type="Node" parent="." unique_id=132346467]
+script = ExtResource("26_urx1x")
+red = Color(0.5607088, 0.3012932, 0.8357642, 1)
+yellow = Color(0.75527585, 0.5222133, 0.24676499, 1)
+green = Color(0.8604244, 0.61688334, 0.83912396, 1)
+
+[node name="Sparkle" parent="Sparkles" unique_id=2103067650 instance=ExtResource("26_3huci")]
+position = Vector2(617, -482)
+
+[node name="Sparkle2" parent="Sparkles" unique_id=1327191167 instance=ExtResource("26_3huci")]
+position = Vector2(617, -651)
+
+[node name="Sparkle3" parent="Sparkles" unique_id=1670318890 instance=ExtResource("26_3huci")]
+position = Vector2(617, -806)
+
+[node name="Sparkle4" parent="Sparkles" unique_id=786103833 instance=ExtResource("26_3huci")]
+position = Vector2(617, -958)
+
+[node name="Sparkle5" parent="Sparkles" unique_id=1420863265 instance=ExtResource("26_3huci")]
+position = Vector2(617, -1125)
+
+[node name="Sparkle6" parent="Sparkles" unique_id=934130529 instance=ExtResource("26_3huci")]
+position = Vector2(617, -1277)
+
+[node name="Sparkle7" parent="Sparkles" unique_id=621983152 instance=ExtResource("26_3huci")]
+position = Vector2(617, -1394)
+
+[node name="Sparkle8" parent="Sparkles" unique_id=1010180660 instance=ExtResource("26_3huci")]
+position = Vector2(617, -1528)
+
+[node name="Sparkle9" parent="Sparkles" unique_id=1257134663 instance=ExtResource("26_3huci")]
+position = Vector2(617, -1659)
+
+[node name="Sparkle10" parent="Sparkles" unique_id=391786749 instance=ExtResource("26_3huci")]
+position = Vector2(617, -1803)
+
+[node name="Sparkle11" parent="Sparkles" unique_id=1157254341 instance=ExtResource("26_3huci")]
+position = Vector2(617, -1928)
+
+[node name="Sparkle12" parent="Sparkles" unique_id=360923436 instance=ExtResource("26_3huci")]
+position = Vector2(602, -2061)
+
+[node name="Sparkle13" parent="Sparkles" unique_id=1706698034 instance=ExtResource("26_3huci")]
+position = Vector2(567, -2171)
+
+[node name="Sparkle14" parent="Sparkles" unique_id=1342436835 instance=ExtResource("26_3huci")]
+position = Vector2(465, -2271)
+
+[node name="Sparkle15" parent="Sparkles" unique_id=53640627 instance=ExtResource("26_3huci")]
+position = Vector2(371, -2351)
+
+[node name="Sparkle16" parent="Sparkles" unique_id=1573231422 instance=ExtResource("26_3huci")]
+position = Vector2(235, -2386)
+
+[node name="Sparkle17" parent="Sparkles" unique_id=2018316096 instance=ExtResource("26_3huci")]
+position = Vector2(94, -2398)
+
+[node name="Sparkle18" parent="Sparkles" unique_id=1382489696 instance=ExtResource("26_3huci")]
+position = Vector2(-19, -2398)
+
+[node name="Sparkle19" parent="Sparkles" unique_id=890130013 instance=ExtResource("26_3huci")]
+position = Vector2(-142, -2376)
+
+[node name="Sparkle20" parent="Sparkles" unique_id=1795187667 instance=ExtResource("26_3huci")]
+position = Vector2(-249, -2332)
+
+[node name="Sparkle21" parent="Sparkles" unique_id=1403823991 instance=ExtResource("26_3huci")]
+position = Vector2(-319, -2245)
+
+[node name="Sparkle22" parent="Sparkles" unique_id=572422525 instance=ExtResource("26_3huci")]
+position = Vector2(-355, -2115)
+
+[node name="Sparkle23" parent="Sparkles" unique_id=1817416884 instance=ExtResource("26_3huci")]
+position = Vector2(-346, -1989)
+
+[node name="Sparkle24" parent="Sparkles" unique_id=1906959258 instance=ExtResource("26_3huci")]
+position = Vector2(-306, -1851)
+
 [connection signal="body_entered" from="RKickback" to="SpinnerHandler" method="_on_r_kickback_body_entered"]
 [connection signal="animation_finished" from="RKickback/RSprite" to="SpinnerHandler" method="_on_r_sprite_animation_finished"]
 [connection signal="body_entered" from="LKickback" to="SpinnerHandler" method="_on_l_kickback_body_entered"]
 [connection signal="animation_finished" from="LKickback/LSprite" to="SpinnerHandler" method="_on_l_sprite_animation_finished"]
 [connection signal="timeout" from="BallHandler/BallSaver" to="BallHandler" method="_on_ball_saver_timeout"]
 [connection signal="body_exited" from="SideDetector" to="BallHandler" method="_on_side_detector_body_exited"]
+[connection signal="timeout" from="CanvasLayer/LifeTeller/Timer" to="CanvasLayer/LifeTeller" method="_on_timer_timeout"]
+[connection signal="timeout" from="CanvasLayer/Balls/Ball/Timer" to="CanvasLayer/Balls/Ball" method="_on_timer_timeout"]
+[connection signal="timeout" from="CanvasLayer/Balls/Ball2/Timer" to="CanvasLayer/Balls/Ball2" method="_on_timer_timeout"]
+[connection signal="timeout" from="CanvasLayer/Balls/Ball3/Timer" to="CanvasLayer/Balls/Ball3" method="_on_timer_timeout"]
 [connection signal="body_entered" from="LeftLoop" to="GameController" method="_on_left_loop_body_entered"]
 [connection signal="body_exited" from="LeftLoop" to="GameController" method="_on_left_loop_body_exited"]
 [connection signal="body_entered" from="RightLoop" to="GameController" method="_on_right_loop_body_entered"]
