@@ -51,6 +51,7 @@
 [ext_resource type="Texture2D" uid="uid://d4mo381kcell6" path="res://assets/photos/friends/toucan.png" id="33_pmwrr"]
 [ext_resource type="Texture2D" uid="uid://cl7e40mldox28" path="res://assets/photos/friends/walrus.png" id="34_cpi5h"]
 [ext_resource type="Texture2D" uid="uid://dacp4gb7btayh" path="res://assets/photos/top_block.png" id="35_04f7f"]
+[ext_resource type="Texture2D" uid="uid://dnlmyj572nwhw" path="res://assets/photos/octopus.png" id="42_2y7h0"]
 [ext_resource type="AudioStream" uid="uid://ogffq3swg5r4" path="res://assets/music/game.wav" id="51_pmwrr"]
 [ext_resource type="AudioStream" uid="uid://xdlvfu3f1rq6" path="res://assets/music/drop_ball.mp3" id="52_cpi5h"]
 [ext_resource type="AudioStream" uid="uid://bskq04mrnooyy" path="res://assets/music/spawn.mp3" id="53_jmlom"]
@@ -1360,10 +1361,61 @@ animations = [{
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_n35h0"]
 friction = 0.0
-bounce = 0.2
+bounce = 1.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_tvltm"]
-size = Vector2(84, 115)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_18lvo"]
+radius = 37.0
+height = 113.0
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ubvaf"]
+friction = 0.0
+bounce = 0.5
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2y7h0"]
+radius = 43.600456
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g0l6x"]
+atlas = ExtResource("42_2y7h0")
+region = Rect2(0, 0, 221, 194)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wripc"]
+atlas = ExtResource("42_2y7h0")
+region = Rect2(221, 0, 221, 194)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ry60r"]
+atlas = ExtResource("42_2y7h0")
+region = Rect2(442, 0, 221, 194)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_acn5q"]
+atlas = ExtResource("42_2y7h0")
+region = Rect2(663, 0, 221, 194)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sj4iy"]
+atlas = ExtResource("42_2y7h0")
+region = Rect2(884, 0, 221, 194)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kual5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g0l6x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wripc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ry60r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_acn5q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sj4iy")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rylax"]
 size = Vector2(87.50346, 65.32349)
@@ -2065,7 +2117,12 @@ position = Vector2(-380, -1026)
 points = 400
 bumper_sfx = NodePath("../Bumper")
 
-[node name="Bumper6" parent="." unique_id=1881597779 node_paths=PackedStringArray("bumper_sfx") instance=ExtResource("7_7idfb")]
+[node name="Bumper7" parent="." unique_id=1881597779 node_paths=PackedStringArray("bumper_sfx") instance=ExtResource("7_7idfb")]
+position = Vector2(499, -804)
+points = 400
+bumper_sfx = NodePath("../Bumper")
+
+[node name="Bumper6" parent="." unique_id=2000928580 node_paths=PackedStringArray("bumper_sfx") instance=ExtResource("7_7idfb")]
 position = Vector2(-320, -1125)
 points = 400
 bumper_sfx = NodePath("../Bumper")
@@ -2077,6 +2134,16 @@ bumper_sfx = NodePath("../Bumper")
 
 [node name="Bumper5" parent="." unique_id=62797856 node_paths=PackedStringArray("bumper_sfx") instance=ExtResource("7_7idfb")]
 position = Vector2(-316, -949)
+points = 400
+bumper_sfx = NodePath("../Bumper")
+
+[node name="Bumper9" parent="." unique_id=1047604869 node_paths=PackedStringArray("bumper_sfx") instance=ExtResource("7_7idfb")]
+position = Vector2(-412, -588)
+points = 400
+bumper_sfx = NodePath("../Bumper")
+
+[node name="Bumper10" parent="." unique_id=1927555758 node_paths=PackedStringArray("bumper_sfx") instance=ExtResource("7_7idfb")]
+position = Vector2(-369, -1596)
 points = 400
 bumper_sfx = NodePath("../Bumper")
 
@@ -2164,7 +2231,7 @@ ring_sfx = NodePath("../../Ringing")
 
 [node name="Animal" type="Area2D" parent="." unique_id=1571926794 node_paths=PackedStringArray("game_controller", "sprite", "collider_block", "timer")]
 visible = false
-position = Vector2(66, -591)
+position = Vector2(66, -501)
 script = ExtResource("27_n35h0")
 game_controller = NodePath("../GameController")
 lower_bound = Vector2(-241, -591)
@@ -2194,7 +2261,7 @@ physics_material_override = SubResource("PhysicsMaterial_n35h0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Animal/StaticBody2D" unique_id=146771854]
 position = Vector2(3, -3.5)
-shape = SubResource("RectangleShape2D_tvltm")
+shape = SubResource("CapsuleShape2D_18lvo")
 
 [node name="RightSideBumper" type="Node2D" parent="." unique_id=1297876011 node_paths=PackedStringArray("enter_timer", "bumper_sfx")]
 position = Vector2(211, -188.99998)
@@ -2227,6 +2294,39 @@ polygon = PackedVector2Array(4.020569, 30.105396, 6.732849, 31.387394, 15.198173
 
 [node name="Sprite2D" parent="LeftSideBumper/Bumper_Body" index="1" unique_id=996135503]
 flip_h = true
+
+[node name="CentralBumper" type="Node2D" parent="." unique_id=1236659051 node_paths=PackedStringArray("enter_timer", "bumper_sfx")]
+position = Vector2(84, -1157)
+script = ExtResource("8_uodeg")
+points = 50
+points_template = ExtResource("9_b11oy")
+enter_timer = NodePath("Bumper_Body/Timer")
+bumper_sfx = NodePath("../Bumper")
+
+[node name="Bumper_Body" type="RigidBody2D" parent="CentralBumper" unique_id=607576809]
+position = Vector2(20, 122)
+collision_layer = 2
+physics_material_override = SubResource("PhysicsMaterial_ubvaf")
+freeze = true
+freeze_mode = 1
+contact_monitor = true
+max_contacts_reported = 20
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CentralBumper/Bumper_Body" unique_id=807730130]
+position = Vector2(5, -1.0000076)
+rotation = -0.92878103
+scale = Vector2(2, 2)
+shape = SubResource("CircleShape2D_2y7h0")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="CentralBumper/Bumper_Body" unique_id=358498765]
+sprite_frames = SubResource("SpriteFrames_kual5")
+autoplay = "default"
+frame_progress = 0.06441276
+flip_h = true
+
+[node name="Timer" type="Timer" parent="CentralBumper/Bumper_Body" unique_id=1045849809]
+wait_time = 0.7
+one_shot = true
 
 [node name="SpinnerHandler" type="Node" parent="." unique_id=1609389511 node_paths=PackedStringArray("right_kb", "right_kb_sprite", "left_kb", "left_kb_sprite", "spinner_sprite", "spin_sfx")]
 script = ExtResource("14_dmoo1")
@@ -2545,6 +2645,8 @@ bumper_sfx = NodePath("../Bumper")
 [connection signal="timeout" from="RightSideBumper/Bumper_Body/Timer" to="RightSideBumper" method="_on_timer_timeout"]
 [connection signal="body_entered" from="LeftSideBumper/Bumper_Body" to="LeftSideBumper" method="_on_bumper_body_body_entered"]
 [connection signal="timeout" from="LeftSideBumper/Bumper_Body/Timer" to="LeftSideBumper" method="_on_timer_timeout"]
+[connection signal="body_entered" from="CentralBumper/Bumper_Body" to="CentralBumper" method="_on_bumper_body_body_entered"]
+[connection signal="timeout" from="CentralBumper/Bumper_Body/Timer" to="CentralBumper" method="_on_timer_timeout"]
 [connection signal="body_entered" from="Spinner" to="SpinnerHandler" method="_on_spinner_body_entered"]
 [connection signal="animation_finished" from="Spinner/Sprite2D" to="SpinnerHandler" method="_on_sprite_2d_animation_finished"]
 [connection signal="body_entered" from="L_Flipper/Area" to="L_Flipper/Area" method="_on_body_entered"]
