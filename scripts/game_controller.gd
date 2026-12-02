@@ -13,6 +13,8 @@ var loop_status : LoopStatus = LoopStatus.NOT_IN_LOOP
 
 @export var ball_handler : Node
 
+@export var points_handler : Node
+
 @export var telephone : Node2D
 
 var flash_tween : Tween
@@ -21,12 +23,31 @@ var size_tween : Tween
 var initial_hit_amt := 5
 var hit_left := 5
 
+var current_animal := ""
+var capture_points := 5000
+
+var is_paused := false
+
+@export var saver_timer : Timer
+
 func push_out():
 	state = States.IN_PLAY
 	
 func lost_ball():
 	state = States.NOT_IN_PLAY
 	
+func pause() -> void:
+	ball_handler.ball.get_child(0).set_deferred("freeze", true)
+	
+	if (!saver_timer.is_stopped() && !saver_timer.paused):
+		saver_timer.paused = true
+	
+func unpause() -> void:
+	ball_handler.ball.get_child(0).set_deferred("freeze", false)
+	
+	if (!saver_timer.is_stopped()):
+		saver_timer.paused = false
+		
 func flash() -> void:
 	if flash_tween and flash_tween.is_valid():
 		flash_tween.kill()
@@ -48,6 +69,25 @@ func puff_out() -> void:
 	flash_tween.tween_property(sprite, "scale", Vector2(1, 1), 0.3)
 	
 func ring():
+	var unfound_animals = []
+	
+	for animal in Animals.animal_dict["animals"]:
+		if (!animal.unlocked):
+			unfound_animals.push_back(animal.name)
+			
+	if (unfound_animals.is_empty()):
+		for animal in Animals.animal_dict["animals"]:
+			unfound_animals.push_back(animal.name)
+			
+	current_animal = unfound_animals.pick_random()
+		
+	for animal in Animals.animal_dict["animals"]:
+		if (animal.name == current_animal):
+			animal_hit_area.walk_anim = animal.walk_anim
+			animal_hit_area.idle_anim = animal.idle_anim
+			
+			animal_hit_area.find_child("Sprite2D").play(animal.idle_anim)
+		
 	animal_hit_area.find_child("StaticBody2D").find_child("CollisionShape2D").set_deferred("disabled", false)
 
 	state = States.ACTIVE
@@ -92,6 +132,7 @@ func _process(delta: float) -> void:
 			time_display.text = str(min) + ":" + str(sec)
 			
 func end_ringing() -> void:
+	current_animal = ""
 	animal_hit_area.find_child("StaticBody2D").find_child("CollisionShape2D").set_deferred("disabled", true)
 	
 	push_out()
@@ -136,6 +177,10 @@ func _on_animal_body_entered(body: Node2D) -> void:
 		hit_left -= 1
 	
 		if (hit_left == 0):
+			for animal in Animals.animal_dict["animals"]:
+				if (animal.name == current_animal):
+					animal.unlocked = true
+			points_handler.add_points(capture_points)
 			end_ringing()
 
 func _on_stop_left_push_body_entered(body: Node2D) -> void:

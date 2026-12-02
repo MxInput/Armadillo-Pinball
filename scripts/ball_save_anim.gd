@@ -15,6 +15,10 @@ var frames_container := []
 
 @export var saver_timer : Timer
 
+@export var game_controller : Node
+
+var tween : Tween
+
 func _ready() -> void:
 	var count = 0
 	
@@ -48,13 +52,19 @@ func display_animation() -> void:
 	
 	start_animation()
 	
-	var tween = create_tween()
+	if tween and tween.is_valid():
+		tween.kill()
+
+	tween = create_tween()
 
 	tween.tween_property(self, "position", Vector2(32.0, size.y), 0.06)
 	tween.tween_callback(animation_sprite.play.bind("default")).set_delay(0.025)
 		
 func disappear() -> void:
-	var tween = create_tween()
+	if tween and tween.is_valid():
+		tween.kill()
+
+	tween = create_tween()
 	
 	tween.tween_property(self, "modulate", Color(modulate.r, modulate.g, modulate.b, 0), 0.06)
 	tween.tween_callback(return_to_begin)
@@ -76,4 +86,10 @@ func _on_ball_save_animation_finished() -> void:
 	if (saver_timer.paused):
 		saver_timer.paused = false
 		
+	disappear()
+
+func _on_cat_animation_finished() -> void:
+	game_controller.unpause()
+	
+	game_controller.ring()
 	disappear()

@@ -7,7 +7,12 @@
 [ext_resource type="Texture2D" uid="uid://cdlb8amomc0co" path="res://assets/photos/collection.png" id="5_ele0b"]
 [ext_resource type="Texture2D" uid="uid://bylhlr54dnr0i" path="res://assets/photos/collection_hvr.png" id="6_8m2wj"]
 [ext_resource type="Script" uid="uid://djvo7jdhdsn4j" path="res://scripts/title_manager.gd" id="7_8m2wj"]
+[ext_resource type="Texture2D" uid="uid://ce0iwwbxliutg" path="res://assets/photos/container.png" id="7_lm17l"]
 [ext_resource type="PackedScene" uid="uid://cl223qfxytqxp" path="res://nodes/game.tscn" id="8_cxglx"]
+[ext_resource type="FontFile" uid="uid://b3ysoadiydp3w" path="res://assets/fonts/FredokaOne-nRd1V.ttf" id="8_g8cmp"]
+[ext_resource type="PackedScene" uid="uid://b03pcrc082gs0" path="res://nodes/temp_animal.tscn" id="9_aq7o7"]
+[ext_resource type="AudioStream" uid="uid://bsy0i0iptoj36" path="res://assets/music/title.wav" id="12_nhhyh"]
+[ext_resource type="AudioStream" uid="uid://duin10qvuuwf0" path="res://assets/music/button.mp3" id="13_foe3t"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_aq7o7"]
 atlas = ExtResource("1_iwxo8")
@@ -144,8 +149,80 @@ texture_normal = ExtResource("5_ele0b")
 texture_pressed = ExtResource("6_8m2wj")
 texture_hover = ExtResource("6_8m2wj")
 
-[node name="TitleManager" type="Node" parent="." unique_id=1281596356]
+[node name="CollectionMenu" type="TextureRect" parent="CanvasLayer" unique_id=1006141086]
+offset_left = -393.0
+offset_top = 390.0
+offset_right = 312.0
+offset_bottom = 944.0
+texture = ExtResource("7_lm17l")
+
+[node name="Title" type="RichTextLabel" parent="CanvasLayer/CollectionMenu" unique_id=404252767]
+layout_mode = 0
+offset_left = 43.0
+offset_top = 35.0
+offset_right = 661.0
+offset_bottom = 90.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("8_g8cmp")
+theme_override_font_sizes/normal_font_size = 40
+text = "Found Animals"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitle" type="RichTextLabel" parent="CanvasLayer/CollectionMenu" unique_id=1231269865]
+layout_mode = 0
+offset_left = 43.0
+offset_top = 84.0
+offset_right = 661.0
+offset_bottom = 118.0
+theme_override_colors/default_color = Color(0.8980392, 1, 0.46666667, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("8_g8cmp")
+theme_override_font_sizes/normal_font_size = 20
+text = "Unlock all the animals in game!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BackBtn" type="Button" parent="CanvasLayer/CollectionMenu" unique_id=1850056803]
+layout_mode = 0
+offset_left = 53.0
+offset_top = 465.0
+offset_right = 129.0
+offset_bottom = 504.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("8_g8cmp")
+text = "BACK"
+flat = true
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/CollectionMenu" unique_id=1179430018]
+layout_mode = 0
+offset_left = 59.0
+offset_top = 140.0
+offset_right = 610.0
+offset_bottom = 453.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/CollectionMenu/ScrollContainer" unique_id=248323997]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TitleManager" type="Node" parent="." unique_id=1281596356 node_paths=PackedStringArray("collection_menu", "animal_holder", "button_sfx")]
 script = ExtResource("7_8m2wj")
 game = ExtResource("8_cxglx")
+collection_menu = NodePath("../CanvasLayer/CollectionMenu")
+animal_holder = NodePath("../CanvasLayer/CollectionMenu/ScrollContainer/VBoxContainer")
+vis_pos = Vector2(-393, -266)
+invis_pos = Vector2(-393, 390)
+animal_temp = ExtResource("9_aq7o7")
+button_sfx = NodePath("../Button")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1337524058]
+stream = ExtResource("12_nhhyh")
+volume_db = -10.0
+autoplay = true
+
+[node name="Button" type="AudioStreamPlayer" parent="." unique_id=1400605826]
+stream = ExtResource("13_foe3t")
 
 [connection signal="button_down" from="CanvasLayer/Start" to="TitleManager" method="_on_start_button_down"]
+[connection signal="button_down" from="CanvasLayer/Collection" to="TitleManager" method="_on_collection_button_down"]
+[connection signal="button_down" from="CanvasLayer/CollectionMenu/BackBtn" to="TitleManager" method="_on_back_btn_button_down"]

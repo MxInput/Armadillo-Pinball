@@ -19,6 +19,8 @@ var fade_in := false
 
 @export var game_controller : Node
 
+@export var block_lower : StaticBody2D
+
 var max_dist := 300.0
 
 var current_y
@@ -56,14 +58,12 @@ var move_ball := false
 
 var ball_active := true
 
-@export var title : PackedScene
-
 func _ready() -> void:
-	print(title)
 	current_y = pusher.global_position.y
 	max_y = current_y + max_dist
 	
 	side_blocker.find_child("CollisionShape2D").set_deferred("disabled",true)
+	block_lower.find_child("CollisionShape2D").set_deferred("disabled",true)
 
 func _process(_delta: float) -> void:
 	if (Input.is_action_pressed("ball")):
@@ -110,7 +110,7 @@ func _process(_delta: float) -> void:
 			if (lives <= 0):
 				camera.game_on = false
 				
-				get_tree().change_scene_to_node(title.instantiate())
+				get_tree().change_scene_to_file("res://nodes/title.tscn")
 				
 	if (move_ball):
 		ball.global_position = ball_spawn_pos
@@ -183,7 +183,8 @@ func _on_upper_area_body_entered(body: Node2D) -> void:
 func _on_lower_area_body_entered(body: Node2D) -> void:
 	if (body.name == "Ball" && !has_pushed && !left_already):
 		can_push = true
-
+		block_lower.find_child("CollisionShape2D").set_deferred("disabled",false)
+		
 func _on_lower_area_body_exited(body: Node2D) -> void:
 	left_already = true
 	can_push = false
@@ -219,6 +220,7 @@ func _on_top_detector_body_exited(body: Node2D) -> void:
 			right_loop_block.visible = false
 			
 			enable_side_block()
+			block_lower.find_child("CollisionShape2D").set_deferred("disabled",true)
 		
 		if (saver_timer.is_stopped() && initial_ball):
 			initial_ball = false
@@ -251,6 +253,7 @@ func _on_side_detector_body_exited(body: Node2D) -> void:
 			
 		if (!side_blocker.visible):
 			enable_side_block()
+			block_lower.find_child("CollisionShape2D").set_deferred("disabled",true)
 		
 		if (saver_timer.is_stopped() && initial_ball):
 			initial_ball = false

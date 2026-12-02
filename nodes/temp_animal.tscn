@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://b03pcrc082gs0"]
+
+[ext_resource type="Texture2D" uid="uid://8f7s6ybctj1a" path="res://assets/photos/bar.png" id="1_fc76l"]
+[ext_resource type="FontFile" uid="uid://b3ysoadiydp3w" path="res://assets/fonts/FredokaOne-nRd1V.ttf" id="2_jthky"]
+
+[node name="TempAnimal" type="TextureRect" unique_id=947465711]
+offset_right = 544.0
+offset_bottom = 86.0
+texture = ExtResource("1_fc76l")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1151219469]
+layout_mode = 0
+offset_right = 543.0
+offset_bottom = 86.0
+theme_override_colors/default_color = Color(0.5882353, 0.69411767, 0.14117648, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("2_jthky")
+theme_override_font_sizes/normal_font_size = 50
+text = "NOT FOUND"
+horizontal_alignment = 1
+vertical_alignment = 1

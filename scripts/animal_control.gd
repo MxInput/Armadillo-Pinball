@@ -16,6 +16,9 @@ var max_chance := 20
 var max_wait := 10.0
 var min_wait := 6.0
 
+var walk_anim := "zebra_walk"
+var idle_anim := "zebra_idle"
+
 enum Positions {LEFT, MIDDLE, RIGHT}
 var current_spot := Positions.MIDDLE
 
@@ -41,50 +44,50 @@ func move_right() -> void:
 	if (global_position.x < upper_bound.x):
 		sprite.flip_h = true
 		
-		if (sprite.animation != "zebra_walk"):
-			sprite.play("zebra_walk")
+		if (sprite.animation != walk_anim):
+			sprite.play(walk_anim)
 		
 		global_position.x += 1
 		
 		if (global_position.x >= upper_bound.x):
-			sprite.play("zebra_idle")
+			sprite.play(idle_anim)
 			global_position.x = upper_bound.x
 	
 func move_left() -> void:
 	if (global_position.x > lower_bound.x):
 		sprite.flip_h = false
 		
-		if (sprite.animation != "zebra_walk"):
-			sprite.play("zebra_walk")
+		if (sprite.animation != walk_anim):
+			sprite.play(walk_anim)
 		
 		global_position.x -= 1
 		
 		if (global_position.x <= lower_bound.x):
-			sprite.play("zebra_idle")
+			sprite.play(idle_anim)
 			global_position.x = lower_bound.x
 
 func return_center() -> void:
 	if (global_position.x > middle_bound.x):
 		sprite.flip_h = false
 		
-		if (sprite.animation != "zebra_walk"):
-			sprite.play("zebra_walk")
+		if (sprite.animation != walk_anim):
+			sprite.play(walk_anim)
 		
 		global_position.x -= 1
 		
 		if (global_position.x <= middle_bound.x):
-			sprite.play("zebra_idle")
+			sprite.play(idle_anim)
 			global_position.x = middle_bound.x
 	elif (global_position.x < middle_bound.x):
 		sprite.flip_h = true
 		
-		if (sprite.animation != "zebra_walk"):
-			sprite.play("zebra_walk")
+		if (sprite.animation != walk_anim):
+			sprite.play(walk_anim)
 		
 		global_position.x += 1
 		
 		if (global_position.x >= middle_bound.x):
-			sprite.play("zebra_idle")
+			sprite.play(idle_anim)
 			global_position.x = middle_bound.x
 	
 func randomize_action() -> void:
