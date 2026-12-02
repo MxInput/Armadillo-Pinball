@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://c1i75fubjcc7g" path="res://assets/photos/start_hvr.png" id="4_puqk1"]
 [ext_resource type="Texture2D" uid="uid://cdlb8amomc0co" path="res://assets/photos/collection.png" id="5_ele0b"]
 [ext_resource type="Texture2D" uid="uid://bylhlr54dnr0i" path="res://assets/photos/collection_hvr.png" id="6_8m2wj"]
+[ext_resource type="Script" uid="uid://djvo7jdhdsn4j" path="res://scripts/title_manager.gd" id="7_8m2wj"]
+[ext_resource type="PackedScene" uid="uid://cl223qfxytqxp" path="res://nodes/game.tscn" id="8_cxglx"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_aq7o7"]
 atlas = ExtResource("1_iwxo8")
@@ -112,7 +114,7 @@ animations = [{
 [node name="Background" type="AnimatedSprite2D" parent="." unique_id=1299757257]
 sprite_frames = SubResource("SpriteFrames_foe3t")
 autoplay = "default"
-frame_progress = 0.49512216
+frame_progress = 0.46732882
 
 [node name="Army" type="AnimatedSprite2D" parent="." unique_id=1046210978]
 position = Vector2(-81, 0)
@@ -141,3 +143,9 @@ offset_bottom = 21.0
 texture_normal = ExtResource("5_ele0b")
 texture_pressed = ExtResource("6_8m2wj")
 texture_hover = ExtResource("6_8m2wj")
+
+[node name="TitleManager" type="Node" parent="." unique_id=1281596356]
+script = ExtResource("7_8m2wj")
+game = ExtResource("8_cxglx")
+
+[connection signal="button_down" from="CanvasLayer/Start" to="TitleManager" method="_on_start_button_down"]

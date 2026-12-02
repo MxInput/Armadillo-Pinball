@@ -56,7 +56,10 @@ var move_ball := false
 
 var ball_active := true
 
+@export var title : PackedScene
+
 func _ready() -> void:
+	print(title)
 	current_y = pusher.global_position.y
 	max_y = current_y + max_dist
 	
@@ -106,6 +109,8 @@ func _process(_delta: float) -> void:
 			
 			if (lives <= 0):
 				camera.game_on = false
+				
+				get_tree().change_scene_to_node(title.instantiate())
 				
 	if (move_ball):
 		ball.global_position = ball_spawn_pos
