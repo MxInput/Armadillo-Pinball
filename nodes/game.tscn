@@ -15,12 +15,13 @@
 [ext_resource type="PackedScene" uid="uid://cgjkwnhhqyher" path="res://nodes/points.tscn" id="9_b11oy"]
 [ext_resource type="Texture2D" uid="uid://dkpyn7pia6e45" path="res://assets/photos/ball_holder.png" id="9_h7es2"]
 [ext_resource type="Texture2D" uid="uid://bea41aifstrgo" path="res://assets/photos/side_blocker_anim.png" id="9_k35x6"]
-[ext_resource type="Texture2D" uid="uid://dilc4v3bk3xfw" path="res://assets/photos/pusher.png" id="10_664bt"]
+[ext_resource type="Texture2D" uid="uid://ce5hsx7y1jhbg" path="res://assets/photos/pusher.png" id="10_664bt"]
 [ext_resource type="Script" uid="uid://bgepo15j2m0pu" path="res://scripts/game_controller.gd" id="10_ff8ca"]
 [ext_resource type="PackedScene" uid="uid://dcnnducym6sp3" path="res://nodes/telephone.tscn" id="10_fjk5n"]
 [ext_resource type="Script" uid="uid://bvot6bq6vvg2t" path="res://scripts/ball_icon_animator.gd" id="12_fflsj"]
 [ext_resource type="FontFile" uid="uid://bm6vvb8xv5avd" path="res://assets/fonts/numbers.ttf" id="12_jdg4n"]
 [ext_resource type="Texture2D" uid="uid://787bs5pcxcx" path="res://assets/photos/balls_title.png" id="13_bj5qg"]
+[ext_resource type="FontFile" uid="uid://b3ysoadiydp3w" path="res://assets/fonts/FredokaOne-nRd1V.ttf" id="13_hnf5o"]
 [ext_resource type="Script" uid="uid://dhwffiq1j43mh" path="res://scripts/animate_ui.gd" id="13_jdg4n"]
 [ext_resource type="Texture2D" uid="uid://bqa2dkydnpoxo" path="res://assets/photos/ball_icon.png" id="13_qbqap"]
 [ext_resource type="PackedScene" uid="uid://cjf48chixdgds" path="res://nodes/slingshot_bumper.tscn" id="14_15wb7"]
@@ -51,6 +52,14 @@
 [ext_resource type="Texture2D" uid="uid://cl7e40mldox28" path="res://assets/photos/friends/walrus.png" id="34_cpi5h"]
 [ext_resource type="Texture2D" uid="uid://dacp4gb7btayh" path="res://assets/photos/top_block.png" id="35_04f7f"]
 [ext_resource type="AudioStream" uid="uid://ogffq3swg5r4" path="res://assets/music/game.wav" id="51_pmwrr"]
+[ext_resource type="AudioStream" uid="uid://xdlvfu3f1rq6" path="res://assets/music/drop_ball.mp3" id="52_cpi5h"]
+[ext_resource type="AudioStream" uid="uid://bskq04mrnooyy" path="res://assets/music/spawn.mp3" id="53_jmlom"]
+[ext_resource type="AudioStream" uid="uid://l8aeuchy87st" path="res://assets/music/happening.mp3" id="53_v6ob3"]
+[ext_resource type="AudioStream" uid="uid://b7mdnlylyapn8" path="res://assets/music/die.mp3" id="55_tnxwr"]
+[ext_resource type="AudioStream" uid="uid://dk1snmd5vkxad" path="res://assets/music/bumper.mp3" id="56_vho1c"]
+[ext_resource type="AudioStream" uid="uid://p63ck0qhlcvb" path="res://assets/music/spinn.mp3" id="57_5bc6q"]
+[ext_resource type="AudioStream" uid="uid://c182tg4uxq4xn" path="res://assets/music/ringing.mp3" id="58_5bc6q"]
+[ext_resource type="PackedScene" uid="uid://d0oyfmusb5g2d" path="res://nodes/uplift.tscn" id="60_18lvo"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_fjk5n"]
 friction = 0.0
@@ -678,6 +687,9 @@ friction = 0.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pmwrr"]
 size = Vector2(197.82123, 66.93179)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_18lvo"]
+size = Vector2(232.69005, 66.93179)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n35h0"]
 size = Vector2(92, 123)
@@ -1657,7 +1669,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="AnimalActive" type="Node" unique_id=1831980677]
+[node name="Game" type="Node" unique_id=1831980677]
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1853632634]
 position = Vector2(128.49997, -1211.5)
@@ -1729,7 +1741,7 @@ texture = ExtResource("10_664bt")
 position = Vector2(0, -102.3125)
 shape = SubResource("RectangleShape2D_n8beo")
 
-[node name="BallHandler" type="Node" parent="." unique_id=830938303 node_paths=PackedStringArray("pusher", "ball", "camera", "side_blocker", "saver_timer", "saver_text", "game_controller", "block_lower", "sparkles_container", "ball_display", "right_loop_block", "ball_save_anim", "ball_loss_anim")]
+[node name="BallHandler" type="Node" parent="." unique_id=830938303 node_paths=PackedStringArray("pusher", "ball", "camera", "side_blocker", "saver_timer", "saver_text", "game_controller", "block_lower", "sparkles_container", "ball_display", "right_loop_block", "ball_save_anim", "ball_loss_anim", "drop_ball", "points_handler")]
 script = ExtResource("3_6hfer")
 ball_spawn_pos = Vector2(616, -813)
 pusher = NodePath("../Pusher")
@@ -1746,6 +1758,8 @@ ball_display = NodePath("../CanvasLayer/Balls")
 right_loop_block = NodePath("../RightLoopBlock")
 ball_save_anim = NodePath("../CanvasLayer/BallSave")
 ball_loss_anim = NodePath("../CanvasLayer/BallLoss")
+drop_ball = NodePath("../DropBall")
+points_handler = NodePath("../PointHandler")
 
 [node name="BallSaver" type="Timer" parent="BallHandler" unique_id=115837924]
 wait_time = 24.0
@@ -1877,6 +1891,23 @@ text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="FoundTeller" type="RichTextLabel" parent="CanvasLayer" unique_id=358694866]
+visible = false
+offset_left = 16.0
+offset_top = 18.0
+offset_right = 875.0
+offset_bottom = 68.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("13_hnf5o")
+theme_override_font_sizes/normal_font_size = 25
+text = "ANIMAL FOUND :>"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Disappear" type="Timer" parent="CanvasLayer/FoundTeller" unique_id=1063754673]
+wait_time = 3.0
+one_shot = true
+
 [node name="LifeTeller" type="TextureRect" parent="CanvasLayer" unique_id=1476932880 node_paths=PackedStringArray("timer")]
 offset_left = 1004.0
 offset_top = 128.0
@@ -1958,7 +1989,7 @@ timer = NodePath("Timer")
 wait_time = 0.05
 one_shot = true
 
-[node name="BallSave" type="TextureRect" parent="CanvasLayer" unique_id=1704747893 node_paths=PackedStringArray("animation_sprite", "timer", "saver_timer")]
+[node name="BallSave" type="TextureRect" parent="CanvasLayer" unique_id=1704747893 node_paths=PackedStringArray("animation_sprite", "timer", "saver_timer", "save_sfx")]
 offset_left = 32.0
 offset_top = 942.0
 offset_right = 1103.0
@@ -1968,6 +1999,7 @@ animation_sprite = NodePath("BallSave")
 frames = ExtResource("19_trsxp")
 timer = NodePath("Timer")
 saver_timer = NodePath("../../BallHandler/BallSaver")
+save_sfx = NodePath("../../Save")
 
 [node name="BallSave" type="AnimatedSprite2D" parent="CanvasLayer/BallSave" unique_id=803258701]
 position = Vector2(336, 21)
@@ -1979,7 +2011,7 @@ frame_progress = 1.0
 wait_time = 0.2
 one_shot = true
 
-[node name="AnimalActive" type="TextureRect" parent="CanvasLayer" unique_id=1193290726 node_paths=PackedStringArray("animation_sprite", "timer", "saver_timer", "game_controller")]
+[node name="AnimalActive" type="TextureRect" parent="CanvasLayer" unique_id=1193290726 node_paths=PackedStringArray("animation_sprite", "timer", "saver_timer", "game_controller", "spawn_sfx")]
 offset_left = 32.0
 offset_top = 1495.0
 offset_right = 1103.0
@@ -1990,6 +2022,7 @@ frames = ExtResource("21_kh3cv")
 timer = NodePath("Timer")
 saver_timer = NodePath("../../BallHandler/BallSaver")
 game_controller = NodePath("../../GameController")
+spawn_sfx = NodePath("../../Spawn")
 
 [node name="Cat" type="AnimatedSprite2D" parent="CanvasLayer/AnimalActive" unique_id=1643441571]
 position = Vector2(535, 159)
@@ -2001,7 +2034,7 @@ frame_progress = 1.0
 wait_time = 0.2
 one_shot = true
 
-[node name="BallLoss" type="TextureRect" parent="CanvasLayer" unique_id=1865841942 node_paths=PackedStringArray("animation_sprite", "timer", "saver_timer")]
+[node name="BallLoss" type="TextureRect" parent="CanvasLayer" unique_id=1865841942 node_paths=PackedStringArray("animation_sprite", "timer", "saver_timer", "die_sfx")]
 offset_left = 32.0
 offset_top = 942.0
 offset_right = 1103.0
@@ -2011,6 +2044,7 @@ animation_sprite = NodePath("BallLoss")
 frames = ExtResource("21_trsxp")
 timer = NodePath("Timer")
 saver_timer = NodePath("../../BallHandler/BallSaver")
+die_sfx = NodePath("../../Drain")
 
 [node name="BallLoss" type="AnimatedSprite2D" parent="CanvasLayer/BallLoss" unique_id=459246354]
 position = Vector2(593, 109)
@@ -2026,21 +2060,25 @@ one_shot = true
 [node name="Ball" parent="." unique_id=1348041227 instance=ExtResource("6_iae2t")]
 position = Vector2(616, -813)
 
-[node name="Bumper4" parent="." unique_id=1694720571 instance=ExtResource("7_7idfb")]
+[node name="Bumper4" parent="." unique_id=1694720571 node_paths=PackedStringArray("bumper_sfx") instance=ExtResource("7_7idfb")]
 position = Vector2(-380, -1026)
 points = 400
+bumper_sfx = NodePath("../Bumper")
 
-[node name="Bumper6" parent="." unique_id=1881597779 instance=ExtResource("7_7idfb")]
+[node name="Bumper6" parent="." unique_id=1881597779 node_paths=PackedStringArray("bumper_sfx") instance=ExtResource("7_7idfb")]
 position = Vector2(-320, -1125)
 points = 400
+bumper_sfx = NodePath("../Bumper")
 
-[node name="Bumper8" parent="." unique_id=1265203484 instance=ExtResource("7_7idfb")]
+[node name="Bumper8" parent="." unique_id=1265203484 node_paths=PackedStringArray("bumper_sfx") instance=ExtResource("7_7idfb")]
 position = Vector2(472, -2002)
 points = 400
+bumper_sfx = NodePath("../Bumper")
 
-[node name="Bumper5" parent="." unique_id=62797856 instance=ExtResource("7_7idfb")]
+[node name="Bumper5" parent="." unique_id=62797856 node_paths=PackedStringArray("bumper_sfx") instance=ExtResource("7_7idfb")]
 position = Vector2(-316, -949)
 points = 400
+bumper_sfx = NodePath("../Bumper")
 
 [node name="LeftLoop" type="Area2D" parent="." unique_id=1491883102]
 position = Vector2(-620, -1890.0001)
@@ -2086,11 +2124,21 @@ rotation = -0.0027502477
 scale = Vector2(0.9999997, 0.9999997)
 shape = SubResource("RectangleShape2D_pmwrr")
 
+[node name="BlockUpper" type="StaticBody2D" parent="." unique_id=124025989]
+position = Vector2(630.99994, -2131)
+rotation = -1.2273891
+physics_material_override = SubResource("PhysicsMaterial_6obyb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BlockUpper" unique_id=1355551867]
+position = Vector2(45.872314, -127.02466)
+rotation = -0.002750251
+shape = SubResource("RectangleShape2D_18lvo")
+
 [node name="PointHandler" type="Node" parent="." unique_id=409041816 node_paths=PackedStringArray("point_teller")]
 script = ExtResource("8_ubvaf")
 point_teller = NodePath("../CanvasLayer/PointTeller")
 
-[node name="GameController" type="Node" parent="." unique_id=772946599 node_paths=PackedStringArray("timer", "time_display", "animal_hit_area", "ball_handler", "points_handler", "telephone", "saver_timer")]
+[node name="GameController" type="Node" parent="." unique_id=772946599 node_paths=PackedStringArray("timer", "time_display", "animal_hit_area", "ball_handler", "points_handler", "telephone", "saver_timer", "found_teller", "disappear_timer", "upper_block")]
 script = ExtResource("10_ff8ca")
 timer = NodePath("Timer")
 time_display = NodePath("../CanvasLayer/Time")
@@ -2099,16 +2147,20 @@ ball_handler = NodePath("../BallHandler")
 points_handler = NodePath("../PointHandler")
 telephone = NodePath("../Telephone")
 saver_timer = NodePath("../BallHandler/BallSaver")
+found_teller = NodePath("../CanvasLayer/FoundTeller")
+disappear_timer = NodePath("../CanvasLayer/FoundTeller/Disappear")
+upper_block = NodePath("../BlockUpper")
 
 [node name="Timer" type="Timer" parent="GameController" unique_id=338590027]
 wait_time = 120.0
 one_shot = true
 
 [node name="Telephone" parent="." unique_id=110601127 instance=ExtResource("10_fjk5n")]
-position = Vector2(-183, -2137)
+position = Vector2(-178, -2118)
 
-[node name="Area" parent="Telephone" index="0" unique_id=1667613674 node_paths=PackedStringArray("animal_active")]
+[node name="Area" parent="Telephone" index="0" unique_id=1667613674 node_paths=PackedStringArray("animal_active", "ring_sfx")]
 animal_active = NodePath("../../CanvasLayer/AnimalActive")
+ring_sfx = NodePath("../../Ringing")
 
 [node name="Animal" type="Area2D" parent="." unique_id=1571926794 node_paths=PackedStringArray("game_controller", "sprite", "collider_block", "timer")]
 visible = false
@@ -2144,23 +2196,25 @@ physics_material_override = SubResource("PhysicsMaterial_n35h0")
 position = Vector2(3, -3.5)
 shape = SubResource("RectangleShape2D_tvltm")
 
-[node name="RightSideBumper" type="Node2D" parent="." unique_id=1297876011 node_paths=PackedStringArray("enter_timer")]
+[node name="RightSideBumper" type="Node2D" parent="." unique_id=1297876011 node_paths=PackedStringArray("enter_timer", "bumper_sfx")]
 position = Vector2(211, -188.99998)
 script = ExtResource("8_uodeg")
 points = 100
 points_template = ExtResource("9_b11oy")
 enter_timer = NodePath("Bumper_Body/Timer")
+bumper_sfx = NodePath("../Bumper")
 
 [node name="Bumper_Body" parent="RightSideBumper" unique_id=2070550790 instance=ExtResource("14_15wb7")]
 position = Vector2(20, -176.00002)
 rotation = 0.9641063
 
-[node name="LeftSideBumper" type="Node2D" parent="." unique_id=408739416 node_paths=PackedStringArray("enter_timer")]
+[node name="LeftSideBumper" type="Node2D" parent="." unique_id=408739416 node_paths=PackedStringArray("enter_timer", "bumper_sfx")]
 position = Vector2(-167, -363)
 script = ExtResource("8_uodeg")
 points = 100
 points_template = ExtResource("9_b11oy")
 enter_timer = NodePath("Bumper_Body/Timer")
+bumper_sfx = NodePath("../Bumper")
 
 [node name="Bumper_Body" parent="LeftSideBumper" unique_id=1234796143 instance=ExtResource("14_15wb7")]
 position = Vector2(-34, 182)
@@ -2174,13 +2228,14 @@ polygon = PackedVector2Array(4.020569, 30.105396, 6.732849, 31.387394, 15.198173
 [node name="Sprite2D" parent="LeftSideBumper/Bumper_Body" index="1" unique_id=996135503]
 flip_h = true
 
-[node name="SpinnerHandler" type="Node" parent="." unique_id=1609389511 node_paths=PackedStringArray("right_kb", "right_kb_sprite", "left_kb", "left_kb_sprite", "spinner_sprite")]
+[node name="SpinnerHandler" type="Node" parent="." unique_id=1609389511 node_paths=PackedStringArray("right_kb", "right_kb_sprite", "left_kb", "left_kb_sprite", "spinner_sprite", "spin_sfx")]
 script = ExtResource("14_dmoo1")
 right_kb = NodePath("../RKickback")
 right_kb_sprite = NodePath("../RKickback/RSprite")
 left_kb = NodePath("../LKickback")
 left_kb_sprite = NodePath("../LKickback/LSprite")
 spinner_sprite = NodePath("../Spinner/Sprite2D")
+spin_sfx = NodePath("../Spin")
 
 [node name="Spinner" type="Area2D" parent="." unique_id=130231464]
 position = Vector2(311, -1934)
@@ -2417,10 +2472,42 @@ frame_progress = 1.0
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="RightLoopBlock" unique_id=1300729316]
 polygon = PackedVector2Array(424, -2222, 435, -2210, 444, -2200, 454, -2188, 462, -2178, 464, -2173, 461, -2171, 457, -2162, 454, -2149, 447, -2129, 438, -2109, 396, -2170)
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=569262934]
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=569262934]
 stream = ExtResource("51_pmwrr")
 volume_db = -10.0
 autoplay = true
+
+[node name="DropBall" type="AudioStreamPlayer" parent="." unique_id=1115899707]
+stream = ExtResource("52_cpi5h")
+volume_db = -12.0
+
+[node name="Spawn" type="AudioStreamPlayer" parent="." unique_id=1086078920]
+stream = ExtResource("53_jmlom")
+volume_db = -12.0
+
+[node name="Save" type="AudioStreamPlayer" parent="." unique_id=1449622260]
+stream = ExtResource("53_v6ob3")
+volume_db = -12.0
+
+[node name="Drain" type="AudioStreamPlayer" parent="." unique_id=575793697]
+stream = ExtResource("55_tnxwr")
+volume_db = -12.0
+
+[node name="Bumper" type="AudioStreamPlayer" parent="." unique_id=1834376631]
+stream = ExtResource("56_vho1c")
+volume_db = -12.0
+
+[node name="Spin" type="AudioStreamPlayer" parent="." unique_id=1211355037]
+stream = ExtResource("57_5bc6q")
+
+[node name="Ringing" type="AudioStreamPlayer" parent="." unique_id=1581819624]
+stream = ExtResource("58_5bc6q")
+volume_db = -12.0
+
+[node name="Uplift" parent="." unique_id=2107294553 node_paths=PackedStringArray("bumper_sfx") instance=ExtResource("60_18lvo")]
+position = Vector2(-210, -728)
+points_template = ExtResource("9_b11oy")
+bumper_sfx = NodePath("../Bumper")
 
 [connection signal="body_entered" from="RKickback" to="SpinnerHandler" method="_on_r_kickback_body_entered"]
 [connection signal="animation_finished" from="RKickback/RSprite" to="SpinnerHandler" method="_on_r_sprite_animation_finished"]
@@ -2430,6 +2517,7 @@ autoplay = true
 [connection signal="timeout" from="BallHandler/BallSaver" to="BallHandler" method="_on_ball_saver_timeout"]
 [connection signal="body_exited" from="SideDetector" to="BallHandler" method="_on_side_detector_body_exited"]
 [connection signal="body_entered" from="BallHolder" to="BallHandler" method="_on_ball_holder_body_entered"]
+[connection signal="timeout" from="CanvasLayer/FoundTeller/Disappear" to="GameController" method="_on_disappear_timeout"]
 [connection signal="timeout" from="CanvasLayer/LifeTeller/Timer" to="CanvasLayer/LifeTeller" method="_on_timer_timeout"]
 [connection signal="timeout" from="CanvasLayer/ScoreDisplay/Timer" to="CanvasLayer/ScoreDisplay" method="_on_timer_timeout"]
 [connection signal="timeout" from="CanvasLayer/Balls/Ball/Timer" to="CanvasLayer/Balls/Ball" method="_on_timer_timeout"]
@@ -2467,6 +2555,7 @@ autoplay = true
 [connection signal="body_exited" from="TopPush" to="BallHandler" method="_on_top_push_body_exited"]
 [connection signal="body_entered" from="StopLeftPush" to="GameController" method="_on_stop_left_push_body_entered"]
 
+[editable path="Ball"]
 [editable path="Telephone"]
 [editable path="RightSideBumper/Bumper_Body"]
 [editable path="LeftSideBumper/Bumper_Body"]

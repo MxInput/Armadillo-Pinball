@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cnuiamm8n5pft" path="res://assets/photos/ball.png" id="2_op5rl"]
 [ext_resource type="Texture2D" uid="uid://c4u83ykiuw1bd" path="res://assets/photos/star.png" id="3_f5mdm"]
 [ext_resource type="Texture2D" uid="uid://clye5m7jkrhg" path="res://assets/photos/ball_flail.png" id="3_vwmbj"]
+[ext_resource type="AudioStream" uid="uid://dov3ps8ulropf" path="res://assets/music/thump.mp3" id="5_523xv"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_g5j3c"]
 friction = 0.0
@@ -114,17 +115,19 @@ animations = [{
 
 [node name="Ball" type="Node2D" unique_id=1348041227]
 
-[node name="Ball" type="RigidBody2D" parent="." unique_id=2146722328]
+[node name="Ball" type="RigidBody2D" parent="." unique_id=2146722328 node_paths=PackedStringArray("thump")]
 collision_mask = 7
 mass = 0.4
 physics_material_override = SubResource("PhysicsMaterial_g5j3c")
 gravity_scale = 0.7
 can_sleep = false
 continuous_cd = 1
-max_contacts_reported = 20
+contact_monitor = true
+max_contacts_reported = 1
 linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_op5rl")
+thump = NodePath("../Thump")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ball" unique_id=32068768]
 shape = SubResource("CircleShape2D_g5j3c")
@@ -142,3 +145,9 @@ sprite_frames = SubResource("SpriteFrames_0j5xx")
 animation = &"flail"
 autoplay = "flail"
 frame_progress = 0.19744861
+
+[node name="Thump" type="AudioStreamPlayer" parent="." unique_id=139849086]
+stream = ExtResource("5_523xv")
+volume_db = -12.0
+
+[connection signal="body_entered" from="Ball" to="Ball" method="_on_body_entered"]

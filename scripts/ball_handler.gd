@@ -33,6 +33,8 @@ var released := true
 var amt_to_reset := 0
 var inc_amt := 5
 
+var amt_to_quit := 0
+
 var has_pushed := false
 var has_pushed_diag := false
 var has_pushed_diag2 := false
@@ -58,7 +60,13 @@ var move_ball := false
 
 var ball_active := true
 
+@export var drop_ball : AudioStreamPlayer
+
+@export var points_handler : Node
+
 func _ready() -> void:
+	drop_ball.play()
+	
 	current_y = pusher.global_position.y
 	max_y = current_y + max_dist
 	
@@ -88,11 +96,20 @@ func _process(_delta: float) -> void:
 	if (amt_to_reset >= 100):
 		get_tree().reload_current_scene()
 		
+	if (amt_to_quit >= 100):
+		get_tree().change_scene_to_file("res://nodes/title.tscn")
+		
 	if (Input.is_action_pressed("reset")):
 		amt_to_reset += inc_amt
 		
 	if (Input.is_action_just_released("reset")):
 		amt_to_reset = 0
+		
+	if (Input.is_action_pressed("quit")):
+		amt_to_quit += inc_amt
+		
+	if (Input.is_action_just_released("quit")):
+		amt_to_quit = 0
 		
 	if (lives > 0):
 		if (ball_active && ball.get_child(0).global_position.y > 300):
@@ -110,6 +127,10 @@ func _process(_delta: float) -> void:
 			if (lives <= 0):
 				camera.game_on = false
 				
+				if (Animals.high_score == null || Animals.high_score < points_handler.total_points):
+					Animals.high_score = points_handler.total_points
+					
+				Animals.last_score = points_handler.total_points
 				get_tree().change_scene_to_file("res://nodes/title.tscn")
 				
 	if (move_ball):
@@ -270,6 +291,8 @@ func _on_ball_save_animation_finished() -> void:
 	if (lives > 0):
 		ball_active = true
 		
+		drop_ball.play()
+	
 		ball = temp_ball.instantiate()
 		ball.get_child(0).physics_material_override.absorbent = true
 		get_parent().add_child(ball)
@@ -280,6 +303,8 @@ func _on_ball_save_animation_finished() -> void:
 func _on_ball_loss_animation_finished() -> void:
 	if (lives > 0):
 		ball_active = true
+		
+		drop_ball.play()
 		
 		ball = temp_ball.instantiate()
 		ball.get_child(0).physics_material_override.absorbent = true

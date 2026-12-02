@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://d0oyfmusb5g2d"]
+
+[ext_resource type="Script" uid="uid://dc1g8qqrncdef" path="res://scripts/uplift.gd" id="1_85op1"]
+[ext_resource type="Texture2D" uid="uid://cdshe01v0j6yb" path="res://assets/photos/froggy.png" id="2_2t8og"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hnf5o"]
+size = Vector2(115, 82)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g0l6x"]
+atlas = ExtResource("2_2t8og")
+region = Rect2(0, 0, 116, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wripc"]
+atlas = ExtResource("2_2t8og")
+region = Rect2(116, 0, 116, 70)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ry60r"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g0l6x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wripc")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Uplift" type="Area2D" unique_id=2107294553 node_paths=PackedStringArray("enter_timer")]
+script = ExtResource("1_85op1")
+points = 200
+enter_timer = NodePath("Timer")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1028424536]
+position = Vector2(62.5, 31)
+shape = SubResource("RectangleShape2D_hnf5o")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1642799006]
+position = Vector2(63, 32)
+sprite_frames = SubResource("SpriteFrames_ry60r")
+autoplay = "default"
+frame_progress = 0.63410467
+
+[node name="Timer" type="Timer" parent="." unique_id=1787479627]
+wait_time = 0.7
+one_shot = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

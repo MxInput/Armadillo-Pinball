@@ -17,6 +17,8 @@ var can_enter := true
 var flash_tween: Tween
 var size_tween: Tween
 
+@export var bumper_sfx : AudioStreamPlayer
+
 func _ready() -> void:
 	point_handler = get_parent().find_child("PointHandler")
 	
@@ -42,6 +44,8 @@ func puff_out() -> void:
 	
 func _on_bumper_body_body_entered(body: Node) -> void:
 	if (body.name == "Ball" && can_enter):
+		bumper_sfx.play()
+		
 		var points_display = points_template.instantiate()
 		add_child(points_display)
 		points_display.global_position = global_position

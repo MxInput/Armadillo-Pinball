@@ -1,5 +1,8 @@
 extends Node
 
+var high_score 
+var last_score 
+
 var animal_dict = { "animals":
 [ { "name": "Zebra", "unlocked": false, "idle_anim": "zebra_idle", "walk_anim": "zebra_walk" }, 
 { "name": "Pig", "unlocked": false, "idle_anim": "pig_idle", "walk_anim": "pig_walk" },

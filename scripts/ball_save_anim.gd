@@ -19,6 +19,10 @@ var frames_container := []
 
 var tween : Tween
 
+@export var spawn_sfx : AudioStreamPlayer
+@export var die_sfx : AudioStreamPlayer
+@export var save_sfx : AudioStreamPlayer
+
 func _ready() -> void:
 	var count = 0
 	
@@ -47,6 +51,13 @@ func start_animation() -> void:
 	timer.start()
 	
 func display_animation() -> void:
+	if (name == "BallLoss"):
+		die_sfx.play()
+	elif (name == "AnimalActive"):
+		spawn_sfx.play()
+	elif (name == "BallSave"):
+		save_sfx.play()
+		
 	if (!saver_timer.is_stopped()):
 		saver_timer.paused = true
 	

@@ -30,6 +30,14 @@ var is_paused := false
 
 @export var saver_timer : Timer
 
+@export var found_teller : RichTextLabel
+@export var disappear_timer : Timer
+
+@export var upper_block : StaticBody2D
+
+func _ready() -> void:
+	upper_block.get_child(0).set_deferred("disabled", true)
+	
 func push_out():
 	state = States.IN_PLAY
 	
@@ -143,10 +151,17 @@ func end_ringing() -> void:
 	telephone.get_child(0).find_child("Sprite2D").play("normal")
 	
 func _on_timer_timeout() -> void:
-	end_ringing()
+	if (already_ringing()):
+		found_teller.visible = true
+		found_teller.text = "ANIMAL LOST :("
+		disappear_timer.start()
+				
+		end_ringing()
 
 func _on_left_loop_body_entered(body: Node2D) -> void:
 	if (body.name == "Ball" && !is_in_loop() && ball_handler.not_in_top()):
+		upper_block.get_child(0).set_deferred("disabled", false)
+		
 		body.linear_velocity = Vector2.ZERO
 		body.apply_impulse(Vector2(0, -500))
 		body.add_constant_force(Vector2(1000, -3000))
@@ -163,6 +178,7 @@ func _on_right_loop_body_entered(body: Node2D) -> void:
 
 func _on_right_loop_body_exited(body: Node2D) -> void:
 	if (from_left_loop()):
+		upper_block.get_child(0).set_deferred("disabled", true)
 		exit_loop()
 
 func _on_left_loop_body_exited(body: Node2D) -> void:
@@ -171,20 +187,28 @@ func _on_left_loop_body_exited(body: Node2D) -> void:
 
 func _on_animal_body_entered(body: Node2D) -> void:
 	if (body.name == "Ball"):
-		flash()
-		puff_out()
+		if (already_ringing()):
+			flash()
+			puff_out()
+			
+			hit_left -= 1
 		
-		hit_left -= 1
-	
-		if (hit_left == 0):
-			for animal in Animals.animal_dict["animals"]:
-				if (animal.name == current_animal):
-					animal.unlocked = true
-			points_handler.add_points(capture_points)
-			end_ringing()
+			if (hit_left == 0):
+				for animal in Animals.animal_dict["animals"]:
+					if (animal.name == current_animal):
+						animal.unlocked = true
+				points_handler.add_points(capture_points)
+				end_ringing()
+				
+				found_teller.visible = true
+				found_teller.text = "ANIMAL FOUND :>"
+				disappear_timer.start()
 
 func _on_stop_left_push_body_entered(body: Node2D) -> void:
 	if (body.name == "Ball" && from_left_loop() && ball_handler.not_in_top()):
 		body.linear_velocity = Vector2.ZERO
 		body.apply_impulse(Vector2(-60, 2000))
 		body.constant_force = Vector2(-60, 2000)
+
+func _on_disappear_timeout() -> void:
+	found_teller.visible = false

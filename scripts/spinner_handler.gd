@@ -14,6 +14,8 @@ var kickback_active := false
 
 @export var spinner_sprite : AnimatedSprite2D
 
+@export var spin_sfx : AudioStreamPlayer
+
 func disable_kickback():
 	right_kb.visible = false
 	right_kb.find_child("CollisionShape2D").set_deferred("disabled",true)
@@ -52,6 +54,8 @@ func _ready() -> void:
 	
 func _on_spinner_body_entered(body: Node2D) -> void:
 	if (body.name == "Ball"):
+		spin_sfx.play()
+		
 		if (body.linear_velocity.x >= 0):
 			if (!is_kickback_active()):
 				spinner_sprite.play("spin")
