@@ -17,6 +17,8 @@ var kickback_active := false
 @export var spin_sfx : AudioStreamPlayer
 
 func disable_kickback():
+	spinner_meter = 0
+	
 	right_kb.visible = false
 	right_kb.find_child("CollisionShape2D").set_deferred("disabled",true)
 

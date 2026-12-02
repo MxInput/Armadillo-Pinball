@@ -18,6 +18,14 @@
 [ext_resource type="Texture2D" uid="uid://ceugabwxvjol6" path="res://assets/explain_photos/side_exit.PNG" id="12_xb4ps"]
 [ext_resource type="AudioStream" uid="uid://duin10qvuuwf0" path="res://assets/music/button.mp3" id="13_foe3t"]
 [ext_resource type="Texture2D" uid="uid://daauv7dh7n85q" path="res://assets/explain_photos/top_exit.PNG" id="13_wrjc4"]
+[ext_resource type="Texture2D" uid="uid://b6ecjcrmmksa2" path="res://assets/explain_photos/flippers.PNG" id="14_wrjc4"]
+[ext_resource type="Texture2D" uid="uid://djh4eggvd4iel" path="res://assets/explain_photos/save.PNG" id="15_1j2rq"]
+[ext_resource type="Texture2D" uid="uid://casuagdjw2kaj" path="res://assets/explain_photos/loop.PNG" id="16_tqt36"]
+[ext_resource type="Texture2D" uid="uid://bqg6awp8h7trg" path="res://assets/explain_photos/kickback.PNG" id="17_mbnsu"]
+[ext_resource type="Texture2D" uid="uid://cc8eg88fpxpt7" path="res://assets/explain_photos/timer.PNG" id="18_1thng"]
+[ext_resource type="Texture2D" uid="uid://cnm2sp5r4amo4" path="res://assets/explain_photos/animal.PNG" id="18_5pxqi"]
+[ext_resource type="Texture2D" uid="uid://ckwjvynq0vxoj" path="res://assets/explain_photos/telephone.PNG" id="19_g2h2p"]
+[ext_resource type="Texture2D" uid="uid://6g5am5wgull8" path="res://assets/explain_photos/frogy.PNG" id="21_a437p"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_aq7o7"]
 atlas = ExtResource("1_iwxo8")
@@ -250,8 +258,29 @@ theme_override_fonts/font = ExtResource("8_g8cmp")
 text = "BACK"
 flat = true
 
+[node name="NextBtn" type="Button" parent="CanvasLayer/TutorialMenu" unique_id=2103376520]
+layout_mode = 0
+offset_left = 574.0
+offset_top = 465.0
+offset_right = 650.0
+offset_bottom = 504.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("8_g8cmp")
+text = "NEXT"
+flat = true
+
+[node name="PrevBtn" type="Button" parent="CanvasLayer/TutorialMenu" unique_id=2011716799]
+layout_mode = 0
+offset_left = 511.0
+offset_top = 465.0
+offset_right = 587.0
+offset_bottom = 504.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("8_g8cmp")
+text = "PREV"
+flat = true
+
 [node name="Slide1" type="Control" parent="CanvasLayer/TutorialMenu" unique_id=1697739450]
-visible = false
 anchors_preset = 0
 offset_left = 45.0
 offset_top = 104.0
@@ -326,6 +355,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Slide2" type="Control" parent="CanvasLayer/TutorialMenu" unique_id=1183277248]
+visible = false
 anchors_preset = 0
 offset_left = 45.0
 offset_top = 104.0
@@ -344,6 +374,269 @@ text = "Control left flippers with the A key and right flippers with the L key"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Plunger" type="TextureRect" parent="CanvasLayer/TutorialMenu/Slide2" unique_id=638001338]
+layout_mode = 0
+offset_left = 147.0
+offset_top = 122.0
+offset_right = 463.0
+offset_bottom = 223.0
+texture = ExtResource("14_wrjc4")
+
+[node name="Slide3" type="Control" parent="CanvasLayer/TutorialMenu" unique_id=779729537]
+visible = false
+anchors_preset = 0
+offset_left = 45.0
+offset_top = 104.0
+offset_right = 654.0
+offset_bottom = 456.0
+
+[node name="Subtitle" type="RichTextLabel" parent="CanvasLayer/TutorialMenu/Slide3" unique_id=809597321]
+layout_mode = 0
+offset_right = 618.0
+offset_bottom = 109.0
+theme_override_colors/default_color = Color(0.8980392, 1, 0.46666667, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("8_g8cmp")
+theme_override_font_sizes/normal_font_size = 20
+text = "For the first 24 seconds of each ball, you'll have a ball save that prevents a drain (loss of your current ball). After that you can lose your current ball."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Save" type="TextureRect" parent="CanvasLayer/TutorialMenu/Slide3" unique_id=927068616]
+layout_mode = 0
+offset_left = 420.0
+offset_top = 142.0
+offset_right = 532.0
+offset_bottom = 208.0
+texture = ExtResource("15_1j2rq")
+
+[node name="Note1" type="RichTextLabel" parent="CanvasLayer/TutorialMenu/Slide3" unique_id=668870061]
+layout_mode = 0
+offset_left = 386.0
+offset_top = 213.0
+offset_right = 588.0
+offset_bottom = 295.0
+theme_override_colors/default_color = Color(0.8980392, 1, 0.46666667, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("8_g8cmp")
+theme_override_font_sizes/normal_font_size = 20
+text = "The save is active while this icon is visible"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slide4" type="Control" parent="CanvasLayer/TutorialMenu" unique_id=203338639]
+visible = false
+anchors_preset = 0
+offset_left = 45.0
+offset_top = 104.0
+offset_right = 654.0
+offset_bottom = 456.0
+
+[node name="Subtitle" type="RichTextLabel" parent="CanvasLayer/TutorialMenu/Slide4" unique_id=833737478]
+layout_mode = 0
+offset_right = 618.0
+offset_bottom = 143.0
+theme_override_colors/default_color = Color(0.8980392, 1, 0.46666667, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("8_g8cmp")
+theme_override_font_sizes/normal_font_size = 20
+text = "At the top of the map, there is a loop where you can enter from either the left or the right and exit on the opposite side. When you enter the loop, you activate the kickback which prevents a ball from falling through the out lanes. The kickback changes to the opposite side of the current flipper you are using."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Save" type="TextureRect" parent="CanvasLayer/TutorialMenu/Slide4" unique_id=1709903937]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 147.0
+offset_right = 321.46902
+offset_bottom = 334.0
+texture = ExtResource("16_tqt36")
+expand_mode = 1
+
+[node name="Note1" type="RichTextLabel" parent="CanvasLayer/TutorialMenu/Slide4" unique_id=2025162591]
+layout_mode = 0
+offset_left = 77.0
+offset_top = 282.0
+offset_right = 279.0
+offset_bottom = 364.0
+theme_override_colors/default_color = Color(0.8980392, 1, 0.46666667, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("8_g8cmp")
+theme_override_font_sizes/normal_font_size = 20
+text = "Loop"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Kickback" type="TextureRect" parent="CanvasLayer/TutorialMenu/Slide4" unique_id=256584901]
+layout_mode = 0
+offset_left = 401.0
+offset_top = 170.0
+offset_right = 517.0
+offset_bottom = 325.0
+texture = ExtResource("17_mbnsu")
+
+[node name="Note2" type="RichTextLabel" parent="CanvasLayer/TutorialMenu/Slide4" unique_id=1859636297]
+layout_mode = 0
+offset_left = 360.0
+offset_top = 282.0
+offset_right = 562.0
+offset_bottom = 364.0
+theme_override_colors/default_color = Color(0.8980392, 1, 0.46666667, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("8_g8cmp")
+theme_override_font_sizes/normal_font_size = 20
+text = "Kickback"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slide5" type="Control" parent="CanvasLayer/TutorialMenu" unique_id=1300752195]
+visible = false
+anchors_preset = 0
+offset_left = 45.0
+offset_top = 104.0
+offset_right = 654.0
+offset_bottom = 456.0
+
+[node name="Subtitle" type="RichTextLabel" parent="CanvasLayer/TutorialMenu/Slide5" unique_id=575268227]
+layout_mode = 0
+offset_right = 618.0
+offset_bottom = 143.0
+theme_override_colors/default_color = Color(0.8980392, 1, 0.46666667, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("8_g8cmp")
+theme_override_font_sizes/normal_font_size = 20
+text = "Near the top of the map, there is a telephone that spawns an animal friend near the bottom of the map when hit. This starts the collection phase where you have 2 minutes to record the animal by hitting them with the ball 5 times."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer" type="TextureRect" parent="CanvasLayer/TutorialMenu/Slide5" unique_id=1452218989]
+layout_mode = 0
+offset_left = 290.0
+offset_top = 133.0
+offset_right = 432.0
+offset_bottom = 199.0
+texture = ExtResource("18_1thng")
+
+[node name="Note1" type="RichTextLabel" parent="CanvasLayer/TutorialMenu/Slide5" unique_id=1496640969]
+layout_mode = 0
+offset_left = 263.0
+offset_top = 163.0
+offset_right = 465.0
+offset_bottom = 245.0
+theme_override_colors/default_color = Color(0.8980392, 1, 0.46666667, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("8_g8cmp")
+theme_override_font_sizes/normal_font_size = 20
+text = "Timer"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Telephhone" type="TextureRect" parent="CanvasLayer/TutorialMenu/Slide5" unique_id=1018285570]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 131.0
+offset_right = 239.0
+offset_bottom = 303.0
+texture = ExtResource("19_g2h2p")
+
+[node name="Note3" type="RichTextLabel" parent="CanvasLayer/TutorialMenu/Slide5" unique_id=140035919]
+layout_mode = 0
+offset_left = 37.0
+offset_top = 256.0
+offset_right = 239.0
+offset_bottom = 338.0
+theme_override_colors/default_color = Color(0.8980392, 1, 0.46666667, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("8_g8cmp")
+theme_override_font_sizes/normal_font_size = 20
+text = "Telephone"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Animal" type="TextureRect" parent="CanvasLayer/TutorialMenu/Slide5" unique_id=1899856412]
+layout_mode = 0
+offset_left = 448.0
+offset_top = 133.0
+offset_right = 571.0
+offset_bottom = 248.0
+texture = ExtResource("18_5pxqi")
+
+[node name="Note2" type="RichTextLabel" parent="CanvasLayer/TutorialMenu/Slide5" unique_id=362854420]
+layout_mode = 0
+offset_left = 417.0
+offset_top = 208.0
+offset_right = 619.0
+offset_bottom = 290.0
+theme_override_colors/default_color = Color(0.8980392, 1, 0.46666667, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("8_g8cmp")
+theme_override_font_sizes/normal_font_size = 20
+text = "Spawned Animal"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slide6" type="Control" parent="CanvasLayer/TutorialMenu" unique_id=64301206]
+visible = false
+anchors_preset = 0
+offset_left = 45.0
+offset_top = 104.0
+offset_right = 654.0
+offset_bottom = 456.0
+
+[node name="Subtitle" type="RichTextLabel" parent="CanvasLayer/TutorialMenu/Slide6" unique_id=93847087]
+layout_mode = 0
+offset_right = 618.0
+offset_bottom = 143.0
+theme_override_colors/default_color = Color(0.8980392, 1, 0.46666667, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("8_g8cmp")
+theme_override_font_sizes/normal_font_size = 20
+text = "At any time while in game, hold down the R key to quick restart a game or the Q key to quit to the main menu."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slide7" type="Control" parent="CanvasLayer/TutorialMenu" unique_id=830965995]
+visible = false
+anchors_preset = 0
+offset_left = 45.0
+offset_top = 104.0
+offset_right = 654.0
+offset_bottom = 456.0
+
+[node name="Subtitle" type="RichTextLabel" parent="CanvasLayer/TutorialMenu/Slide7" unique_id=768215219]
+layout_mode = 0
+offset_right = 618.0
+offset_bottom = 143.0
+theme_override_colors/default_color = Color(0.8980392, 1, 0.46666667, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("8_g8cmp")
+theme_override_font_sizes/normal_font_size = 20
+text = "The frog pushes the ball up when hit."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer" type="TextureRect" parent="CanvasLayer/TutorialMenu/Slide7" unique_id=1746692321]
+layout_mode = 0
+offset_left = 414.0
+offset_top = 100.0
+offset_right = 556.0
+offset_bottom = 212.0
+texture = ExtResource("21_a437p")
+
+[node name="Note1" type="RichTextLabel" parent="CanvasLayer/TutorialMenu/Slide7" unique_id=2142245610]
+layout_mode = 0
+offset_left = 387.0
+offset_top = 163.0
+offset_right = 589.0
+offset_bottom = 245.0
+theme_override_colors/default_color = Color(0.8980392, 1, 0.46666667, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("8_g8cmp")
+theme_override_font_sizes/normal_font_size = 20
+text = "Froggy"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Score" type="RichTextLabel" parent="CanvasLayer" unique_id=650551568]
 offset_left = -560.0
 offset_top = -310.0
@@ -358,7 +651,7 @@ LAST SCORE:"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TitleManager" type="Node" parent="." unique_id=1281596356 node_paths=PackedStringArray("tutorial_menu", "collection_menu", "animal_holder", "button_sfx", "score")]
+[node name="TitleManager" type="Node" parent="." unique_id=1281596356 node_paths=PackedStringArray("tutorial_menu", "collection_menu", "animal_holder", "button_sfx", "score", "slide1", "slide2", "slide3", "slide4", "slide5", "slide6", "slide7")]
 script = ExtResource("7_8m2wj")
 game = ExtResource("8_cxglx")
 tutorial_menu = NodePath("../CanvasLayer/TutorialMenu")
@@ -369,6 +662,13 @@ invis_pos = Vector2(-393, 390)
 animal_temp = ExtResource("9_aq7o7")
 button_sfx = NodePath("../Button")
 score = NodePath("../CanvasLayer/Score")
+slide1 = NodePath("../CanvasLayer/TutorialMenu/Slide1")
+slide2 = NodePath("../CanvasLayer/TutorialMenu/Slide2")
+slide3 = NodePath("../CanvasLayer/TutorialMenu/Slide3")
+slide4 = NodePath("../CanvasLayer/TutorialMenu/Slide4")
+slide5 = NodePath("../CanvasLayer/TutorialMenu/Slide5")
+slide6 = NodePath("../CanvasLayer/TutorialMenu/Slide6")
+slide7 = NodePath("../CanvasLayer/TutorialMenu/Slide7")
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1337524058]
 stream = ExtResource("12_nhhyh")
@@ -383,3 +683,5 @@ stream = ExtResource("13_foe3t")
 [connection signal="button_down" from="CanvasLayer/Tutorial" to="TitleManager" method="_on_tutorial_button_down"]
 [connection signal="button_down" from="CanvasLayer/CollectionMenu/BackBtn" to="TitleManager" method="_on_back_btn_button_down"]
 [connection signal="button_down" from="CanvasLayer/TutorialMenu/BackTutorialBtn" to="TitleManager" method="_on_back_tutorial_btn_button_down"]
+[connection signal="button_down" from="CanvasLayer/TutorialMenu/NextBtn" to="TitleManager" method="_on_next_btn_button_down"]
+[connection signal="button_down" from="CanvasLayer/TutorialMenu/PrevBtn" to="TitleManager" method="_on_prev_btn_button_down"]

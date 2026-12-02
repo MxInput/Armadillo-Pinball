@@ -18,6 +18,18 @@ var tween : Tween
 
 @export var score : RichTextLabel
 
+var current_slide := 0
+
+@export var slide1 : Control
+@export var slide2 : Control
+@export var slide3 : Control
+@export var slide4 : Control
+@export var slide5 : Control
+@export var slide6 : Control
+@export var slide7 : Control
+
+@onready var slides := [slide1, slide2, slide3, slide4, slide5, slide6, slide7]
+
 func _on_start_button_down() -> void:
 	button_sfx.play()
 	get_tree().change_scene_to_packed(game)
@@ -75,3 +87,38 @@ func _on_back_tutorial_btn_button_down() -> void:
 
 	tween = create_tween()
 	tween.tween_property(tutorial_menu, "global_position", invis_pos, 0.2)
+	tween.tween_callback(reset_slides)
+
+func reset_slides() -> void:
+	var count = 0
+	for slide in slides:
+		if (count == 0):
+			slide.visible = true
+		else:
+			slide.visible = false
+			
+		count += 1
+		
+	current_slide = 0
+	
+func _on_next_btn_button_down() -> void:
+	button_sfx.play()
+	
+	slides[current_slide].visible = false
+	
+	current_slide += 1
+	if (current_slide >= slides.size()):
+		current_slide = 0
+		
+	slides[current_slide].visible = true
+
+func _on_prev_btn_button_down() -> void:
+	button_sfx.play()
+	
+	slides[current_slide].visible = false
+	
+	current_slide -= 1
+	if (current_slide < 0):
+		current_slide = slides.size() - 1
+		
+	slides[current_slide].visible = true
