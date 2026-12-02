@@ -13,6 +13,11 @@ var loop_status : LoopStatus = LoopStatus.NOT_IN_LOOP
 
 @export var ball_handler : Node
 
+@export var telephone : Node2D
+
+var flash_tween : Tween
+var size_tween : Tween
+
 var initial_hit_amt := 5
 var hit_left := 5
 
@@ -22,7 +27,29 @@ func push_out():
 func lost_ball():
 	state = States.NOT_IN_PLAY
 	
+func flash() -> void:
+	if flash_tween and flash_tween.is_valid():
+		flash_tween.kill()
+
+	var sprite = animal_hit_area.find_child("Sprite2D")
+	sprite.modulate = Color(2, 2, 2)
+
+	flash_tween = create_tween().set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
+	flash_tween.tween_property(sprite, "modulate", Color(1, 1, 1), 0.3)
+	
+func puff_out() -> void:
+	if size_tween and size_tween.is_valid():
+		size_tween.kill()
+
+	var sprite = animal_hit_area.find_child("Sprite2D")
+	sprite.scale = Vector2(1.2, 1.2)
+
+	flash_tween = create_tween().set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
+	flash_tween.tween_property(sprite, "scale", Vector2(1, 1), 0.3)
+	
 func ring():
+	animal_hit_area.find_child("StaticBody2D").find_child("CollisionShape2D").set_deferred("disabled", false)
+
 	state = States.ACTIVE
 	
 	timer.start()
@@ -30,6 +57,8 @@ func ring():
 	
 	animal_hit_area.visible = true
 	hit_left = initial_hit_amt
+	
+	animal_hit_area.initialize()
 	
 func is_in_loop():
 	return (loop_status == LoopStatus.ENTER_RIGHT || loop_status == LoopStatus.ENTER_LEFT)
@@ -63,10 +92,14 @@ func _process(delta: float) -> void:
 			time_display.text = str(min) + ":" + str(sec)
 			
 func end_ringing() -> void:
+	animal_hit_area.find_child("StaticBody2D").find_child("CollisionShape2D").set_deferred("disabled", true)
+	
 	push_out()
 	
 	time_display.visible = false
 	animal_hit_area.visible = false
+	
+	telephone.get_child(0).find_child("Sprite2D").play("normal")
 	
 func _on_timer_timeout() -> void:
 	end_ringing()
@@ -97,6 +130,9 @@ func _on_left_loop_body_exited(body: Node2D) -> void:
 
 func _on_animal_body_entered(body: Node2D) -> void:
 	if (body.name == "Ball"):
+		flash()
+		puff_out()
+		
 		hit_left -= 1
 	
 		if (hit_left == 0):

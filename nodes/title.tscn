@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://dxtrisrua3o35"]
+
+[ext_resource type="Texture2D" uid="uid://bsl3850y0rpwn" path="res://assets/photos/bg.png" id="1_iwxo8"]
+[ext_resource type="Texture2D" uid="uid://cosqpwmo3717b" path="res://assets/photos/title.png" id="1_wh18a"]
+[ext_resource type="Texture2D" uid="uid://b5uugfhbiba8f" path="res://assets/photos/start_btn.png" id="3_2jxes"]
+[ext_resource type="Texture2D" uid="uid://c1i75fubjcc7g" path="res://assets/photos/start_hvr.png" id="4_puqk1"]
+[ext_resource type="Texture2D" uid="uid://cdlb8amomc0co" path="res://assets/photos/collection.png" id="5_ele0b"]
+[ext_resource type="Texture2D" uid="uid://bylhlr54dnr0i" path="res://assets/photos/collection_hvr.png" id="6_8m2wj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aq7o7"]
+atlas = ExtResource("1_iwxo8")
+region = Rect2(0, 0, 1154, 650)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nhhyh"]
+atlas = ExtResource("1_iwxo8")
+region = Rect2(0, 650, 1154, 650)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_foe3t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aq7o7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nhhyh")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iwxo8"]
+atlas = ExtResource("1_wh18a")
+region = Rect2(0, 0, 991, 659)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2jxes"]
+atlas = ExtResource("1_wh18a")
+region = Rect2(0, 659, 991, 659)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_puqk1"]
+atlas = ExtResource("1_wh18a")
+region = Rect2(0, 1318, 991, 659)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m8cqo"]
+atlas = ExtResource("1_wh18a")
+region = Rect2(0, 1977, 991, 659)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ele0b"]
+atlas = ExtResource("1_wh18a")
+region = Rect2(0, 2636, 991, 659)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8m2wj"]
+atlas = ExtResource("1_wh18a")
+region = Rect2(0, 3295, 991, 659)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cxglx"]
+atlas = ExtResource("1_wh18a")
+region = Rect2(0, 3954, 991, 659)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lm17l"]
+atlas = ExtResource("1_wh18a")
+region = Rect2(0, 4613, 991, 659)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g8cmp"]
+atlas = ExtResource("1_wh18a")
+region = Rect2(0, 5272, 991, 659)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_aq7o7"]
+animations = [{
+"frames": [],
+"loop": true,
+"name": &"idle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iwxo8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2jxes")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_puqk1")
+}, {
+"duration": 0.7,
+"texture": SubResource("AtlasTexture_m8cqo")
+}, {
+"duration": 0.8,
+"texture": SubResource("AtlasTexture_ele0b")
+}, {
+"duration": 1.1,
+"texture": SubResource("AtlasTexture_8m2wj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cxglx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lm17l")
+}, {
+"duration": 1.1,
+"texture": SubResource("AtlasTexture_g8cmp")
+}],
+"loop": false,
+"name": &"start",
+"speed": 10.0
+}]
+
+[node name="Title" type="Node" unique_id=2109256400]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=339325298]
+
+[node name="Background" type="AnimatedSprite2D" parent="." unique_id=1299757257]
+sprite_frames = SubResource("SpriteFrames_foe3t")
+autoplay = "default"
+frame_progress = 0.49512216
+
+[node name="Army" type="AnimatedSprite2D" parent="." unique_id=1046210978]
+position = Vector2(-81, 0)
+sprite_frames = SubResource("SpriteFrames_aq7o7")
+animation = &"start"
+autoplay = "start"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=246927701]
+follow_viewport_enabled = true
+
+[node name="Start" type="TextureButton" parent="CanvasLayer" unique_id=1358148080]
+offset_left = 184.0
+offset_top = -269.0
+offset_right = 457.0
+offset_bottom = -199.0
+texture_normal = ExtResource("3_2jxes")
+texture_pressed = ExtResource("4_puqk1")
+texture_hover = ExtResource("4_puqk1")
+ignore_texture_size = true
+
+[node name="Collection" type="TextureButton" parent="CanvasLayer" unique_id=1372156340]
+offset_left = 184.0
+offset_top = -49.0
+offset_right = 514.0
+offset_bottom = 21.0
+texture_normal = ExtResource("5_ele0b")
+texture_pressed = ExtResource("6_8m2wj")
+texture_hover = ExtResource("6_8m2wj")

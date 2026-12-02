@@ -1,21 +1,73 @@
 [gd_scene format=3 uid="uid://dcnnducym6sp3"]
 
-[ext_resource type="Texture2D" uid="uid://dqymllkegnbum" path="res://icon.svg" id="1_fkq5e"]
 [ext_resource type="Script" uid="uid://l7226ck3q2vn" path="res://scripts/telephone_handler.gd" id="1_yvj8q"]
+[ext_resource type="Texture2D" uid="uid://cjsfj6lavk1hs" path="res://assets/photos/telephone.png" id="2_yvj8q"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yvj8q"]
 size = Vector2(123, 121)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_ulwl8"]
+atlas = ExtResource("2_yvj8q")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_enx3e"]
+atlas = ExtResource("2_yvj8q")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y38g5"]
+atlas = ExtResource("2_yvj8q")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_soss5"]
+atlas = ExtResource("2_yvj8q")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_td6pl"]
+atlas = ExtResource("2_yvj8q")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bn72l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ulwl8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_enx3e")
+}],
+"loop": true,
+"name": &"normal",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y38g5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_soss5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_td6pl")
+}],
+"loop": true,
+"name": &"ringing",
+"speed": 5.0
+}]
+
 [node name="Telephone" type="Node2D" unique_id=110601127]
 
-[node name="Area" type="Area2D" parent="." unique_id=1667613674]
+[node name="Area" type="Area2D" parent="." unique_id=1667613674 node_paths=PackedStringArray("sprite")]
 script = ExtResource("1_yvj8q")
+sprite = NodePath("Sprite2D")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area" unique_id=1905055010]
 position = Vector2(1.5, 2.5)
 shape = SubResource("RectangleShape2D_yvj8q")
 
-[node name="Sprite2D" type="Sprite2D" parent="Area" unique_id=102821962]
-texture = ExtResource("1_fkq5e")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Area" unique_id=409040906]
+sprite_frames = SubResource("SpriteFrames_bn72l")
+animation = &"normal"
+autoplay = "normal"
+frame_progress = 0.92706615
 
 [connection signal="body_entered" from="Area" to="Area" method="_on_body_entered"]

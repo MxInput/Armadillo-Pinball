@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://o2aro74828u4"]
 
-[ext_resource type="Script" uid="uid://dj3nipcn7nlw8" path="res://nodes/sparkle.gd" id="1_1p76m"]
+[ext_resource type="Script" uid="uid://dj3nipcn7nlw8" path="res://scripts/sparkle.gd" id="1_1p76m"]
 [ext_resource type="Texture2D" uid="uid://do6fdhdtdy8x0" path="res://assets/photos/sparkle.png" id="1_jfgje"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1p76m"]
