@@ -1376,23 +1376,23 @@ radius = 43.600456
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g0l6x"]
 atlas = ExtResource("42_2y7h0")
-region = Rect2(0, 0, 221, 194)
+region = Rect2(0, 0, 225, 194)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wripc"]
 atlas = ExtResource("42_2y7h0")
-region = Rect2(221, 0, 221, 194)
+region = Rect2(225, 0, 225, 194)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ry60r"]
 atlas = ExtResource("42_2y7h0")
-region = Rect2(442, 0, 221, 194)
+region = Rect2(450, 0, 225, 194)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_acn5q"]
 atlas = ExtResource("42_2y7h0")
-region = Rect2(663, 0, 221, 194)
+region = Rect2(675, 0, 225, 194)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sj4iy"]
 atlas = ExtResource("42_2y7h0")
-region = Rect2(884, 0, 221, 194)
+region = Rect2(900, 0, 225, 194)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_kual5"]
 animations = [{
@@ -2299,6 +2299,7 @@ flip_h = true
 position = Vector2(84, -1157)
 script = ExtResource("8_uodeg")
 points = 50
+knock_back_factor = Vector2(120, 1000)
 points_template = ExtResource("9_b11oy")
 enter_timer = NodePath("Bumper_Body/Timer")
 bumper_sfx = NodePath("../Bumper")
@@ -2321,7 +2322,7 @@ shape = SubResource("CircleShape2D_2y7h0")
 [node name="Sprite2D" type="AnimatedSprite2D" parent="CentralBumper/Bumper_Body" unique_id=358498765]
 sprite_frames = SubResource("SpriteFrames_kual5")
 autoplay = "default"
-frame_progress = 0.06441276
+frame_progress = 0.61424387
 flip_h = true
 
 [node name="Timer" type="Timer" parent="CentralBumper/Bumper_Body" unique_id=1045849809]
