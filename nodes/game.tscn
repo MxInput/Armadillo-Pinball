@@ -6,7 +6,6 @@
 [ext_resource type="Script" uid="uid://b16ybjustx5kl" path="res://scripts/ball_handler.gd" id="3_6hfer"]
 [ext_resource type="Script" uid="uid://dociiwonuyax1" path="res://scripts/camera_2d.gd" id="5_flw6b"]
 [ext_resource type="PackedScene" uid="uid://1hobgn30imj" path="res://nodes/ball.tscn" id="6_iae2t"]
-[ext_resource type="PackedScene" uid="uid://dxtrisrua3o35" path="res://nodes/title.tscn" id="6_pmwrr"]
 [ext_resource type="PackedScene" uid="uid://7iruiedahdk2" path="res://nodes/bumper.tscn" id="7_7idfb"]
 [ext_resource type="Texture2D" uid="uid://cohniqara1x74" path="res://assets/photos/map.png" id="7_s00i6"]
 [ext_resource type="Script" uid="uid://bvtya0qp50egw" path="res://scripts/point_handler.gd" id="8_ubvaf"]
@@ -1739,7 +1738,6 @@ ball_display = NodePath("../CanvasLayer/Balls")
 right_loop_block = NodePath("../RightLoopBlock")
 ball_save_anim = NodePath("../CanvasLayer/BallSave")
 ball_loss_anim = NodePath("../CanvasLayer/BallLoss")
-title = ExtResource("6_pmwrr")
 
 [node name="BallSaver" type="Timer" parent="BallHandler" unique_id=115837924]
 wait_time = 24.0
